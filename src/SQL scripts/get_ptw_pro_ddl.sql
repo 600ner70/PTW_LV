@@ -100,7 +100,7 @@ ORDER  BY object_name;
 SELECT DBMS_METADATA.GET_DDL('PACKAGE', object_name, 'PTW_PRO') || CHR(10)
 FROM   dba_objects
 WHERE  owner = 'PTW_PRO'
-AND    object_type = 'PACKAGE'
+AND    object_type = 'PACKAGE_SPEC'
 ORDER  BY object_name;
 
 -- ===== PACKAGE BODIES =====

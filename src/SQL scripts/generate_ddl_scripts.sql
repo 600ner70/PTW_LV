@@ -4,7 +4,7 @@
 -- HOW THIS WORKS
 -- SQL*Plus/SQLcl can't change a SPOOL target dynamically inside
 -- a single SELECT - so this script doesn't extract DDL directly.
--- Instead, it exitGENERATES a second script ("run_ddl_export.sql")
+-- Instead, it GENERATES a second script ("run_ddl_export.sql")
 -- containing one SPOOL <file> / SELECT ... / SPOOL OFF block per
 -- database object. You then run that generated script, and it
 -- produces one .sql file per object, named to match this repo's
@@ -62,21 +62,7 @@ FROM   dba_tables
 WHERE  owner = 'PTW_PRO'
 ORDER  BY table_name;
 
--- ===== TABLE CONSTRAINTS (appended to same table file, not a separate object) =====
-SELECT 'PROMPT Exporting constraints for ' || table_name || CHR(10) ||
-       'SPOOL tables/' || LOWER(table_name) || '.sql APPEND' || CHR(10) ||
-       'BEGIN' || CHR(10) ||
-       '    DBMS_OUTPUT.PUT_LINE(NVL(DBMS_METADATA.GET_DEPENDENT_DDL(''CONSTRAINT'', ''' || table_name || ''', ''PTW_PRO''), ''''));' || CHR(10) ||
-       'EXCEPTION WHEN OTHERS THEN' || CHR(10) ||
-       '    IF SQLCODE NOT IN (-31603, -31608) THEN RAISE; END IF;' || CHR(10) ||
-       'END;' || CHR(10) ||
-       '/' || CHR(10) ||
-       'SPOOL OFF' || CHR(10)
-FROM   dba_tables
-WHERE  owner = 'PTW_PRO'
-ORDER  BY table_name;
-
-PROMPT SET SERVEROUTPUT ON
+-- (Constraints are already included by GET_DDL('TABLE') as ALTER TABLE statements.)
 
 -- ===== INDEXES (non-constraint-backed only) =====
 SELECT 'PROMPT Exporting index ' || index_name || CHR(10) ||
@@ -85,6 +71,7 @@ SELECT 'PROMPT Exporting index ' || index_name || CHR(10) ||
        'SPOOL OFF' || CHR(10)
 FROM   dba_indexes
 WHERE  owner = 'PTW_PRO'
+AND    index_type <> 'LOB'          -- skip Oracle's automatic SYS_IL...$$ LOB indexes
 AND    index_name NOT IN (
          SELECT index_name FROM dba_constraints
          WHERE owner = 'PTW_PRO' AND index_name IS NOT NULL
@@ -142,9 +129,10 @@ AND    object_type = 'FUNCTION'
 ORDER  BY object_name;
 
 -- ===== PACKAGES - spec and body as separate files (standard convention) =====
+-- PACKAGE_SPEC = spec only. ('PACKAGE' would return the spec AND the body.)
 SELECT 'PROMPT Exporting package spec ' || object_name || CHR(10) ||
        'SPOOL packages/' || LOWER(object_name) || '.pks.sql' || CHR(10) ||
-       'SELECT DBMS_METADATA.GET_DDL(''PACKAGE'', ''' || object_name || ''', ''PTW_PRO'') FROM DUAL;' || CHR(10) ||
+       'SELECT DBMS_METADATA.GET_DDL(''PACKAGE_SPEC'', ''' || object_name || ''', ''PTW_PRO'') FROM DUAL;' || CHR(10) ||
        'SPOOL OFF' || CHR(10)
 FROM   dba_objects
 WHERE  owner = 'PTW_PRO'
