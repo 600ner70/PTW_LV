@@ -54,9 +54,13 @@ PROMPT SET TERMOUT OFF
 PROMPT
 
 -- ===== TABLES =====
+-- GET_DDL('TABLE') on this database adds an 'INSERT /*+ APPEND NESTED_TABLE_SET_REFS */ ... KU$'
+-- statement after each table. It isn't valid on its own, so REGEXP_REPLACE strips it
+-- (from that INSERT to the end of the text; 'n' lets . match line breaks).
 SELECT 'PROMPT Exporting table ' || table_name || CHR(10) ||
        'SPOOL tables/' || LOWER(table_name) || '.sql' || CHR(10) ||
-       'SELECT DBMS_METADATA.GET_DDL(''TABLE'', ''' || table_name || ''', ''PTW_PRO'') FROM DUAL;' || CHR(10) ||
+       'SELECT REGEXP_REPLACE(DBMS_METADATA.GET_DDL(''TABLE'', ''' || table_name || ''', ''PTW_PRO''),' ||
+       ' ''\s*INSERT /\*\+\s+APPEND\s+NESTED_TABLE_SET_REFS.*$'', NULL, 1, 0, ''n'') FROM DUAL;' || CHR(10) ||
        'SPOOL OFF' || CHR(10)
 FROM   dba_tables
 WHERE  owner = 'PTW_PRO'

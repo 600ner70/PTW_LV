@@ -26,7 +26,8 @@ END;
 SPOOL ptw_pro_ddl.sql
 
 -- ===== TABLES (includes columns, constraints if not separated) =====
-SELECT DBMS_METADATA.GET_DDL('TABLE', table_name, 'PTW_PRO') || CHR(10)
+SELECT REGEXP_REPLACE(DBMS_METADATA.GET_DDL('TABLE', table_name, 'PTW_PRO'),
+       '\s*INSERT /\*\+\s+APPEND\s+NESTED_TABLE_SET_REFS.*$', NULL, 1, 0, 'n') || CHR(10)   -- strip the stray KU$ INSERT
 FROM   dba_tables
 WHERE  owner = 'PTW_PRO'
 ORDER  BY table_name;
@@ -57,6 +58,7 @@ END;
 SELECT DBMS_METADATA.GET_DDL('INDEX', index_name, 'PTW_PRO') || CHR(10)
 FROM   dba_indexes
 WHERE  owner = 'PTW_PRO'
+AND    index_type <> 'LOB'          -- skip Oracle's automatic SYS_IL...$$ LOB indexes
 AND    index_name NOT IN (
          SELECT index_name FROM dba_constraints
          WHERE owner = 'PTW_PRO' AND index_name IS NOT NULL
@@ -96,11 +98,11 @@ WHERE  owner = 'PTW_PRO'
 AND    object_type = 'FUNCTION'
 ORDER  BY object_name;
 
--- ===== PACKAGES (spec) =====
-SELECT DBMS_METADATA.GET_DDL('PACKAGE', object_name, 'PTW_PRO') || CHR(10)
+-- ===== PACKAGES (spec only - 'PACKAGE' would return spec AND body) =====
+SELECT DBMS_METADATA.GET_DDL('PACKAGE_SPEC', object_name, 'PTW_PRO') || CHR(10)
 FROM   dba_objects
 WHERE  owner = 'PTW_PRO'
-AND    object_type = 'PACKAGE_SPEC'
+AND    object_type = 'PACKAGE'
 ORDER  BY object_name;
 
 -- ===== PACKAGE BODIES =====
