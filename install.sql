@@ -22,6 +22,7 @@ prompt --install
 @@application/shared_components/files/logo_2_png.sql
 @@application/shared_components/files/logo_21_png.sql
 @@application/shared_components/files/logo_41_png.sql
+@@application/shared_components/files/logo_61_png.sql
 @@application/shared_components/files/offline_nav_min_js.sql
 @@application/shared_components/files/offline_nav_js.sql
 @@application/shared_components/files/offline_nav_min_js_002.sql
@@ -141,8 +142,10 @@ prompt --install
 @@application/pages/page_00035.sql
 @@application/pages/page_00036.sql
 @@application/pages/page_00037.sql
+@@application/pages/page_00038.sql
 @@application/pages/page_00050.sql
 @@application/pages/page_00051.sql
+@@application/pages/page_00052.sql
 @@application/pages/page_00300.sql
 @@application/pages/page_00301.sql
 @@application/pages/page_09999.sql

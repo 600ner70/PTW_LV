@@ -53,6 +53,7 @@ app PTW-PRO (
     }
     security {
         browserCache: true
+        embedInFrames: allowSameOrigin
         runtimeApiUsage: modifyWorkspaceRepository
     }
     sessionStateProtection {

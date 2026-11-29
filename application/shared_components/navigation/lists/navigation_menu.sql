@@ -15,9 +15,9 @@ wwv_flow_imp_shared.create_list(
  p_id=>wwv_flow_imp.id(26415021693144587)
 ,p_name=>'Navigation Menu'
 ,p_static_id=>'navigation-menu'
-,p_version_scn=>'SH256:7Mhk7Hv6KgEld73pYO8zb1sPOOKOezTLx0dB88maDj4'
+,p_version_scn=>'SH256:uQj3K7YoJVOfKMOLsZ4CIuLXpKgaswCgK6nUDxntBe0'
 ,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_updated_on=>wwv_flow_imp.dz('20261018125242Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129103511Z')
 ,p_created_by=>'PERMITPRO'
 ,p_updated_by=>'PTW_PRO'
 );
@@ -31,6 +31,21 @@ wwv_flow_imp_shared.create_list_item(
 ,p_list_item_current_type=>'TARGET_PAGE'
 ,p_created_on=>wwv_flow_imp.dz('20260301135049Z')
 ,p_updated_on=>wwv_flow_imp.dz('20260406113004Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
+);
+wwv_flow_imp_shared.create_list_item(
+ p_id=>wwv_flow_imp.id(78043036884016234)
+,p_list_item_display_sequence=>105
+,p_list_item_link_text=>'ATW Locations'
+,p_static_id=>'atw-locations'
+,p_list_item_link_target=>'f?p=&APP_ID.:52:&SESSION.::&DEBUG.:52:::'
+,p_list_item_icon=>'fa-map-marker'
+,p_parent_list_item_id=>wwv_flow_imp.id(49781486325693551)
+,p_security_scheme=>wwv_flow_imp.id(26419849891144614)
+,p_list_item_current_type=>'TARGET_PAGE'
+,p_created_on=>wwv_flow_imp.dz('20261128144353Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129103511Z')
 ,p_created_by=>'PTW_PRO'
 ,p_updated_by=>'PTW_PRO'
 );

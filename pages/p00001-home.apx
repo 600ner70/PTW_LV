@@ -755,6 +755,7 @@ page 1 (
                     END ||
                     '<a href="' || apex_page.get_url(
                                     p_page   => 300,
+                                    p_clear_cache => '300',
                                     p_items  => 'P300_PERMIT_ID,P300_RETURN_PAGE',
                                     p_values => p.permit_id || ',1'
                                 ) || '"
@@ -1528,6 +1529,7 @@ page 1 (
                     -- PDF button (always shown)
                     '<a href="' || apex_page.get_url(
                                     p_page   => 300,
+                                    p_clear_cache => '300',
                                     p_items  => 'P300_PERMIT_ID,P300_RETURN_PAGE',
                                     p_values => p.permit_id || ',1'
                                 ) || '"

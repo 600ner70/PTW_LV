@@ -579,7 +579,7 @@ unistr('        { val: ''N'', cls: ''binary-badge-no'',  label: ''\2717'' }'),
 ,p_protection_level=>'C'
 ,p_page_component_map=>'25'
 ,p_created_on=>wwv_flow_imp.dz('20260422222157Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20260829121801Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261128122053Z')
 ,p_created_by=>'PTW_PRO'
 ,p_last_updated_by=>'PTW_PRO'
 );
@@ -617,15 +617,19 @@ wwv_flow_imp_page.create_page_plug(
 'BEGIN',
 '    RETURN ptw_pro.generate_ptw_permit_pdf(',
 '        p_permit_id       => :P300_PERMIT_ID,',
-'        p_include_history => NVL(:P300_INCLUDE_HISTORY, ''N'')',
+'        p_include_history => CASE',
+'                                 WHEN :P300_RETURN_PAGE = ''50''',
+'                                 THEN NVL(:P300_INCLUDE_HISTORY, ''N'')',
+'                                 ELSE ''N''',
+'                             END',
 '    );',
 'END;'))
 ,p_lazy_loading=>false
 ,p_plug_source_type=>'NATIVE_DYNAMIC_CONTENT'
-,p_ajax_items_to_submit=>'P300_PERMIT_ID,P300_INCLUDE_HISTORY'
+,p_ajax_items_to_submit=>'P300_PERMIT_ID,P300_INCLUDE_HISTORY,P300_RETURN_PAGE'
 ,p_ai_enabled=>false
 ,p_created_on=>wwv_flow_imp.dz('20260422222157Z')
-,p_updated_on=>wwv_flow_imp.dz('20260829121801Z')
+,p_updated_on=>wwv_flow_imp.dz('20261128122053Z')
 ,p_created_by=>'PTW_PRO'
 ,p_updated_by=>'PTW_PRO'
 );

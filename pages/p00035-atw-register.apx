@@ -56,8 +56,10 @@ page 35 (
                        CASE WHEN a.status IN ('DRAFT', 'REQUESTED')
                             THEN apex_page.get_url(p_page => 36, p_clear_cache => '36',
                                                    p_items => 'P36_ATW_ID', p_values => a.atw_id)
-                            ELSE apex_page.get_url(p_page => 37, p_clear_cache => '37',
-                                                   p_items => 'P37_ATW_NUMBER', p_values => a.atw_number)
+                            ELSE apex_page.get_url(p_page        => 38,
+                                                   p_clear_cache => '38',
+                                                   p_items       => 'P38_ATW_ID,P38_RETURN_PAGE',
+                                                   p_values      => a.atw_id || ',35')
                        END                                          AS link_url
                 FROM   ptw_pro.ptw_lv_atw_v a
                 WHERE  a.valid_date = TO_DATE(:P35_DATE, 'DD-MON-YYYY')
@@ -472,7 +474,7 @@ page 35 (
         layout {
             sequence: 10
             region: @authorities-to-work
-            slot: rightOfInteractiveReportSearchBar
+            slot: regionBody
         }
         appearance {
             buttonTemplate: @/text

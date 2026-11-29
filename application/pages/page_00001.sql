@@ -386,7 +386,7 @@ unistr('/* Touch targets \2014 44px min per WCAG */'),
 ,p_protection_level=>'C'
 ,p_page_component_map=>'13'
 ,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261010134640Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261128122247Z')
 ,p_created_by=>'PERMITPRO'
 ,p_last_updated_by=>'PTW_PRO'
 );
@@ -759,6 +759,7 @@ wwv_flow_imp_page.create_page_plug(
 '    END ||',
 '    ''<a href="'' || apex_page.get_url(',
 '                    p_page   => 300,',
+'                    p_clear_cache => ''300'',',
 '                    p_items  => ''P300_PERMIT_ID,P300_RETURN_PAGE'',',
 '                    p_values => p.permit_id || '',1''',
 '                ) || ''"',
@@ -911,7 +912,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_prn_border_color=>'#666666'
 ,p_ai_enabled=>false
 ,p_created_on=>wwv_flow_imp.dz('20260209195305Z')
-,p_updated_on=>wwv_flow_imp.dz('20261010134640Z')
+,p_updated_on=>wwv_flow_imp.dz('20261128122246Z')
 ,p_created_by=>'PTW_PRO'
 ,p_updated_by=>'PTW_PRO'
 );
@@ -1495,6 +1496,7 @@ unistr('    -- Clearance button (STARTED, LAPSED = clear, COMPLETED = view \2014
 '    -- PDF button (always shown)',
 '    ''<a href="'' || apex_page.get_url(',
 '                    p_page   => 300,',
+'                    p_clear_cache => ''300'',',
 '                    p_items  => ''P300_PERMIT_ID,P300_RETURN_PAGE'',',
 '                    p_values => p.permit_id || '',1''',
 '                ) || ''"',
@@ -1615,7 +1617,7 @@ unistr('            -- Link button \2014 always available, colour/count reflect 
 ,p_sort_null=>'L'
 ,p_plug_query_strip_html=>'N'
 ,p_created_on=>wwv_flow_imp.dz('20260506181023Z')
-,p_updated_on=>wwv_flow_imp.dz('20261010134640Z')
+,p_updated_on=>wwv_flow_imp.dz('20261128122246Z')
 ,p_created_by=>'PTW_PRO'
 ,p_updated_by=>'PTW_PRO'
 );

@@ -58,6 +58,11 @@ file logo_41.png (
     charSet: utf-8
 )
 
+file logo_61.png (
+    mimeType: image/png
+    charSet: utf-8
+)
+
 file offline-nav#MIN#.js (
     mimeType: text/javascript
     charSet: utf-8

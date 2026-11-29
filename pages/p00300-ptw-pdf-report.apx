@@ -605,13 +605,18 @@ page 300 (
                 BEGIN
                     RETURN ptw_pro.generate_ptw_permit_pdf(
                         p_permit_id       => :P300_PERMIT_ID,
-                        p_include_history => NVL(:P300_INCLUDE_HISTORY, 'N')
+                        p_include_history => CASE
+                                                 WHEN :P300_RETURN_PAGE = '50'
+                                                 THEN NVL(:P300_INCLUDE_HISTORY, 'N')
+                                                 ELSE 'N'
+                                             END
                     );
                 END;
                 ```
             pageItemsToSubmit: [
                 P300_PERMIT_ID
                 P300_INCLUDE_HISTORY
+                P300_RETURN_PAGE
             ]
         }
         layout {

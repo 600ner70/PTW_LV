@@ -254,6 +254,7 @@ page 50 (
                     END || '</span>' AS status_badge_html,
                     apex_page.get_url(
                         p_page   => 300,
+                        p_clear_cache => '300',
                         p_items  => 'P300_PERMIT_ID,P300_RETURN_PAGE',
                         p_values => p.permit_id || ',50'
                     ) AS pdf_url

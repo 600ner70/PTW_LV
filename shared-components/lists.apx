@@ -295,6 +295,26 @@ list navigation-menu (
         }
     )
 
+    entry atw-locations (
+        label: ATW Locations
+        icon {
+            imageIconCssClasses: fa-map-marker
+        }
+        layout {
+            sequence: 105
+            parentEntry: @reports
+        }
+        link {
+            target: {
+                page: 52
+                clearCache: 52
+            }
+        }
+        security {
+            authorizationScheme: @administration-rights
+        }
+    )
+
     entry atw-register (
         label: ATW Register
         icon {

@@ -23,7 +23,7 @@ wwv_flow_imp_page.create_page(
 ,p_protection_level=>'C'
 ,p_page_component_map=>'18'
 ,p_created_on=>wwv_flow_imp.dz('20261017171201Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261017184446Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261128130227Z')
 ,p_created_by=>'PTW_PRO'
 ,p_last_updated_by=>'PTW_PRO'
 );
@@ -70,8 +70,10 @@ wwv_flow_imp_page.create_page_plug(
 '       CASE WHEN a.status IN (''DRAFT'', ''REQUESTED'')',
 '            THEN apex_page.get_url(p_page => 36, p_clear_cache => ''36'',',
 '                                   p_items => ''P36_ATW_ID'', p_values => a.atw_id)',
-'            ELSE apex_page.get_url(p_page => 37, p_clear_cache => ''37'',',
-'                                   p_items => ''P37_ATW_NUMBER'', p_values => a.atw_number)',
+'            ELSE apex_page.get_url(p_page        => 38,',
+'                                   p_clear_cache => ''38'',',
+'                                   p_items       => ''P38_ATW_ID,P38_RETURN_PAGE'',',
+'                                   p_values      => a.atw_id || '',35'')',
 '       END                                          AS link_url',
 'FROM   ptw_pro.ptw_lv_atw_v a',
 'WHERE  a.valid_date = TO_DATE(:P35_DATE, ''DD-MON-YYYY'')',
@@ -109,7 +111,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_prn_border_color=>'#666666'
 ,p_ai_enabled=>false
 ,p_created_on=>wwv_flow_imp.dz('20261017172655Z')
-,p_updated_on=>wwv_flow_imp.dz('20261017184446Z')
+,p_updated_on=>wwv_flow_imp.dz('20261128130227Z')
 ,p_created_by=>'PTW_PRO'
 ,p_updated_by=>'PTW_PRO'
 );
@@ -411,11 +413,11 @@ wwv_flow_imp_page.create_page_button(
 ,p_button_template_id=>4072362960822175091
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Issue Authority to Work'
-,p_button_position=>'RIGHT_OF_IR_SEARCH_BAR'
 ,p_button_redirect_url=>'f?p=&APP_ID.:36:&SESSION.::&DEBUG.:36::'
 ,p_warn_on_unsaved_changes=>null
+,p_grid_new_row=>'Y'
 ,p_created_on=>wwv_flow_imp.dz('20261017173346Z')
-,p_updated_on=>wwv_flow_imp.dz('20261017174309Z')
+,p_updated_on=>wwv_flow_imp.dz('20261128130227Z')
 ,p_created_by=>'PTW_PRO'
 ,p_updated_by=>'PTW_PRO'
 );

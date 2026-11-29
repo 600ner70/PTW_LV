@@ -49,7 +49,7 @@ unistr('/* Permit number link \2014 match page 1 teal */'),
 ,p_protection_level=>'C'
 ,p_page_component_map=>'22'
 ,p_created_on=>wwv_flow_imp.dz('20260515140142Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20260820203716Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261128122630Z')
 ,p_created_by=>'PTW_PRO'
 ,p_last_updated_by=>'PTW_PRO'
 );
@@ -325,6 +325,7 @@ wwv_flow_imp_page.create_page_plug(
 '    END || ''</span>'' AS status_badge_html,',
 '    apex_page.get_url(',
 '        p_page   => 300,',
+'        p_clear_cache => ''300'',',
 '        p_items  => ''P300_PERMIT_ID,P300_RETURN_PAGE'',',
 '        p_values => p.permit_id || '',50''',
 '    ) AS pdf_url',
@@ -339,7 +340,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_show_total_row_count=>false
 ,p_pagination_display_position=>'BOTTOM_RIGHT'
 ,p_created_on=>wwv_flow_imp.dz('20260515140143Z')
-,p_updated_on=>wwv_flow_imp.dz('20260820203020Z')
+,p_updated_on=>wwv_flow_imp.dz('20261128122630Z')
 ,p_created_by=>'PTW_PRO'
 ,p_updated_by=>'PTW_PRO'
 );

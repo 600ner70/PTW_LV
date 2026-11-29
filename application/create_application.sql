@@ -37,7 +37,7 @@ wwv_imp_workspace.create_flow(
 ,p_flow_version=>'Release 1.0 [&APP_ENV.]'
 ,p_flow_status=>'AVAILABLE_W_EDIT_LINK'
 ,p_exact_substitutions_only=>'Y'
-,p_browser_frame=>'D'
+,p_browser_frame=>'S'
 ,p_runtime_api_usage=>'W'
 ,p_security_scheme=>wwv_flow_imp.id(30177956100539874)
 ,p_rejoin_existing_sessions=>'N'
@@ -48,12 +48,12 @@ wwv_imp_workspace.create_flow(
 ,p_substitution_string_02=>'APP_ENV'
 ,p_substitution_value_02=>'DEV'
 ,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261104105151Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261129103816Z')
 ,p_created_by=>'PERMITPRO'
 ,p_last_updated_by=>'PTW_PRO'
 ,p_file_prefix=>nvl(wwv_flow_application_install.get_static_app_file_prefix,'')
-,p_files_version=>2461332124745
-,p_version_scn=>'51074330731924'
+,p_files_version=>2461373121101
+,p_version_scn=>'51295365896455'
 ,p_print_server_type=>'NATIVE'
 ,p_file_storage=>'DB'
 ,p_is_pwa=>'Y'
