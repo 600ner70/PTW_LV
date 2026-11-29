@@ -378,16 +378,19 @@ page 53 (
 
     button add-link (
         buttonName: ADD_LINK
-        label: Add Link
+        label: Create Link
         layout {
             sequence: 30
             region: @add-a-link
             slot: regionBody
         }
         appearance {
-            buttonTemplate: @/icon
+            buttonTemplate: @/text-with-icon
             hot: true
-            templateOptions: #DEFAULT#
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
             icon: fa-link
         }
         behavior {
@@ -474,8 +477,7 @@ page 53 (
                 ```
         }
         execution {
-            sequence: 10
-            point: afterSubmit
+            sequence: 30
         }
         successMessage {
             successMessage: Link added.
@@ -524,7 +526,6 @@ page 53 (
         }
         execution {
             sequence: 20
-            point: afterSubmit
         }
         successMessage {
             successMessage: Link removed.

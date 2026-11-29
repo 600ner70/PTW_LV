@@ -498,6 +498,31 @@ page 35 (
         }
     )
 
+    dynamicAction refresh-after-linked-items (
+        name: Refresh after Linked Items
+        execution {
+            sequence: 20
+        }
+        when {
+            event: apexafterclosecanceldialog
+            selectionType: jQuerySelector
+            jquerySelector: body
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @authorities-to-work
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
     dynamicAction refresh-regions-on-site-now-and-authorities-to-work (
         name: Refresh regions On site now and Authorities to Work
         execution {

@@ -1102,6 +1102,43 @@ page 11 (
         }
     )
 
+    dynamicAction refresh-after-linked-items (
+        name: Refresh after Linked Items
+        execution {
+            sequence: 10
+        }
+        when {
+            event: apexafterclosecanceldialog
+            selectionType: jQuerySelector
+            jquerySelector: body
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @recent-dras
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action native-refresh_1 (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @recent-dras-mobile
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
+            }
+        )
+
+    )
+
     process cancel-dra (
         name: Cancel DRA
         type: executeCode

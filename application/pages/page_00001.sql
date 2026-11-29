@@ -386,7 +386,7 @@ unistr('/* Touch targets \2014 44px min per WCAG */'),
 ,p_protection_level=>'C'
 ,p_page_component_map=>'13'
 ,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261129205451Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261129222028Z')
 ,p_created_by=>'PERMITPRO'
 ,p_last_updated_by=>'PTW_PRO'
 );
@@ -777,25 +777,8 @@ wwv_flow_imp_page.create_page_plug(
 '          title="Permit History">',
 '          <span class="t-Icon fa fa-book" aria-hidden="true"></span>',
 '        </a>'' END ||',
-'        ''<a href="'' || apex_page.get_url(',
-'                        p_page   => 19,',
-'                        p_items  => ''P19_PERMIT_ID,P19_PERMIT_NUMBER'',',
-'                        p_values => p.permit_id || '','' || p.permit_number,',
-'                        p_clear_cache => 19',
-'                    ) || ''"',
-'             class="t-Button t-Button--noLabel t-Button--icon '' ||',
-'             CASE WHEN ptw_pro.ptw_permit_link_pkg.get_link_count(p.permit_id) > 0',
-'                  THEN ''t-Button--success'' ELSE ''t-Button--normal'' END ||',
-'             '' ptw-action-btn"',
-'             title="'' ||',
-'             CASE WHEN ptw_pro.ptw_permit_link_pkg.get_link_count(p.permit_id) > 0',
-'                  THEN ''Linked Permits ('' || ptw_pro.ptw_permit_link_pkg.get_link_count(p.permit_id) || '')''',
-'                  ELSE ''Link to Another Permit'' END ||',
-'             ''">',
-'            <span class="t-Icon fa fa-link" aria-hidden="true"></span>',
-'            </a>'' ||',
-'            ptw_pro.ptw_link_pkg.links_button(''PERMIT'', p.permit_id) ||',
-'    ''</div>'' AS actions,',
+'        ptw_pro.ptw_link_pkg.links_button(''PERMIT'', p.permit_id) ||',
+'        ''</div>'' AS actions,',
 '    p.ptw_type,',
 '    CASE',
 '        WHEN p.workflow_status = ''STARTED'' AND (p.ended_datetime - SYSDATE) * 24 > 2',
@@ -913,7 +896,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_prn_border_color=>'#666666'
 ,p_ai_enabled=>false
 ,p_created_on=>wwv_flow_imp.dz('20260209195305Z')
-,p_updated_on=>wwv_flow_imp.dz('20261129205451Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129215509Z')
 ,p_created_by=>'PTW_PRO'
 ,p_updated_by=>'PTW_PRO'
 );
@@ -1519,20 +1502,8 @@ unistr('    -- History button (admin only \2014 matches IR)'),
 '         </a>''',
 '    END AS view_history_html,',
 '',
-unistr('            -- Link button \2014 always available, colour/count reflect existing links'),
-'        ''<a href="'' || apex_page.get_url(',
-'                        p_page   => 19,',
-'                        p_items  => ''P19_PERMIT_ID,P19_PERMIT_NUMBER'',',
-'                        p_values => p.permit_id || '','' || p.permit_number,',
-'                        p_clear_cache => 19',
-'                    ) || ''"',
-'             class="t-Button t-Button--noLabel t-Button--icon '' ||',
-'             CASE WHEN ptw_pro.ptw_permit_link_pkg.get_link_count(p.permit_id) > 0',
-'                  THEN ''t-Button--success'' ELSE ''t-Button--normal'' END ||',
-'             '' ptw-action-btn"',
-'             title="Linked Permits">',
-'        <span class="t-Icon fa fa-link" aria-hidden="true"></span>',
-'        </a>'' || ptw_pro.ptw_link_pkg.links_button(''PERMIT'', p.permit_id) AS link_html',
+'    -- Linked ATWs / DRAs',
+'    ptw_pro.ptw_link_pkg.links_button(''PERMIT'', p.permit_id) AS link_html',
 'FROM ptw_pro.ptw_lv_permits p',
 'LEFT JOIN ptw_pro.ptw_lv_sites s ON s.site_id = p.site_id',
 'WHERE',
@@ -1617,7 +1588,7 @@ unistr('            -- Link button \2014 always available, colour/count reflect 
 ,p_sort_null=>'L'
 ,p_plug_query_strip_html=>'N'
 ,p_created_on=>wwv_flow_imp.dz('20260506181023Z')
-,p_updated_on=>wwv_flow_imp.dz('20261129205451Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129215509Z')
 ,p_created_by=>'PTW_PRO'
 ,p_updated_by=>'PTW_PRO'
 );
@@ -2243,6 +2214,55 @@ wwv_flow_imp_page.create_page_da_action(
   'js_code', 'ptwRefreshNotificationButton();')).to_clob
 ,p_created_on=>wwv_flow_imp.dz('20260915205510Z')
 ,p_updated_on=>wwv_flow_imp.dz('20260915205510Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
+);
+wwv_flow_imp_page.create_page_da_event(
+ p_id=>wwv_flow_imp.id(78182153890758018)
+,p_name=>'Refresh after Linked Items'
+,p_static_id=>'refresh-after-linked-items'
+,p_event_sequence=>50
+,p_triggering_element_type=>'JQUERY_SELECTOR'
+,p_triggering_element=>'body'
+,p_bind_type=>'bind'
+,p_execution_type=>'IMMEDIATE'
+,p_bind_event_type=>'apexafterclosecanceldialog'
+,p_created_on=>wwv_flow_imp.dz('20261129222028Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129222028Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
+);
+wwv_flow_imp_page.create_page_da_action(
+ p_id=>wwv_flow_imp.id(78182242237758019)
+,p_event_id=>wwv_flow_imp.id(78182153890758018)
+,p_event_result=>'TRUE'
+,p_action_sequence=>10
+,p_execute_on_page_init=>'N'
+,p_static_id=>'native-refresh'
+,p_action=>'NATIVE_REFRESH'
+,p_affected_elements_type=>'REGION'
+,p_affected_region_id=>wwv_flow_imp.id(25227678625353116)
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'maintain_pagination', 'N')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261129222028Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129222028Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
+);
+wwv_flow_imp_page.create_page_da_action(
+ p_id=>wwv_flow_imp.id(78182391163758020)
+,p_event_id=>wwv_flow_imp.id(78182153890758018)
+,p_event_result=>'TRUE'
+,p_action_sequence=>20
+,p_execute_on_page_init=>'N'
+,p_static_id=>'native-refresh_1'
+,p_action=>'NATIVE_REFRESH'
+,p_affected_elements_type=>'REGION'
+,p_affected_region_id=>wwv_flow_imp.id(45757618518782528)
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'maintain_pagination', 'N')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261129222028Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129222028Z')
 ,p_created_by=>'PTW_PRO'
 ,p_updated_by=>'PTW_PRO'
 );

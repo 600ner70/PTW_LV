@@ -185,7 +185,7 @@ unistr('          title: ''Cancel DRA \2013 '' + draNumber,'),
 ,p_protection_level=>'C'
 ,p_page_component_map=>'25'
 ,p_created_on=>wwv_flow_imp.dz('20260920150252Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261129205812Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261129222138Z')
 ,p_created_by=>'PTW_PRO'
 ,p_last_updated_by=>'PTW_PRO'
 );
@@ -1051,6 +1051,55 @@ wwv_flow_imp_page.create_page_item(
   'value_protected', 'N')).to_clob
 ,p_created_on=>wwv_flow_imp.dz('20260920154411Z')
 ,p_updated_on=>wwv_flow_imp.dz('20260920154411Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
+);
+wwv_flow_imp_page.create_page_da_event(
+ p_id=>wwv_flow_imp.id(78182454142758021)
+,p_name=>'Refresh after Linked Items'
+,p_static_id=>'refresh-after-linked-items'
+,p_event_sequence=>10
+,p_triggering_element_type=>'JQUERY_SELECTOR'
+,p_triggering_element=>'body'
+,p_bind_type=>'bind'
+,p_execution_type=>'IMMEDIATE'
+,p_bind_event_type=>'apexafterclosecanceldialog'
+,p_created_on=>wwv_flow_imp.dz('20261129222138Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129222138Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
+);
+wwv_flow_imp_page.create_page_da_action(
+ p_id=>wwv_flow_imp.id(78182592333758022)
+,p_event_id=>wwv_flow_imp.id(78182454142758021)
+,p_event_result=>'TRUE'
+,p_action_sequence=>10
+,p_execute_on_page_init=>'N'
+,p_static_id=>'native-refresh'
+,p_action=>'NATIVE_REFRESH'
+,p_affected_elements_type=>'REGION'
+,p_affected_region_id=>wwv_flow_imp.id(43898835304698034)
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'maintain_pagination', 'N')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261129222138Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129222138Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
+);
+wwv_flow_imp_page.create_page_da_action(
+ p_id=>wwv_flow_imp.id(78182667891758023)
+,p_event_id=>wwv_flow_imp.id(78182454142758021)
+,p_event_result=>'TRUE'
+,p_action_sequence=>20
+,p_execute_on_page_init=>'N'
+,p_static_id=>'native-refresh_1'
+,p_action=>'NATIVE_REFRESH'
+,p_affected_elements_type=>'REGION'
+,p_affected_region_id=>wwv_flow_imp.id(43900454485698050)
+,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
+  'maintain_pagination', 'N')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20261129222138Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129222138Z')
 ,p_created_by=>'PTW_PRO'
 ,p_updated_by=>'PTW_PRO'
 );

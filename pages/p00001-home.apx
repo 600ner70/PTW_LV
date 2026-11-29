@@ -773,25 +773,8 @@ page 1 (
                           title="Permit History">
                           <span class="t-Icon fa fa-book" aria-hidden="true"></span>
                         </a>' END ||
-                        '<a href="' || apex_page.get_url(
-                                        p_page   => 19,
-                                        p_items  => 'P19_PERMIT_ID,P19_PERMIT_NUMBER',
-                                        p_values => p.permit_id || ',' || p.permit_number,
-                                        p_clear_cache => 19
-                                    ) || '"
-                             class="t-Button t-Button--noLabel t-Button--icon ' ||
-                             CASE WHEN ptw_pro.ptw_permit_link_pkg.get_link_count(p.permit_id) > 0
-                                  THEN 't-Button--success' ELSE 't-Button--normal' END ||
-                             ' ptw-action-btn"
-                             title="' ||
-                             CASE WHEN ptw_pro.ptw_permit_link_pkg.get_link_count(p.permit_id) > 0
-                                  THEN 'Linked Permits (' || ptw_pro.ptw_permit_link_pkg.get_link_count(p.permit_id) || ')'
-                                  ELSE 'Link to Another Permit' END ||
-                             '">
-                            <span class="t-Icon fa fa-link" aria-hidden="true"></span>
-                            </a>' ||
-                            ptw_pro.ptw_link_pkg.links_button('PERMIT', p.permit_id) ||
-                    '</div>' AS actions,
+                        ptw_pro.ptw_link_pkg.links_button('PERMIT', p.permit_id) ||
+                        '</div>' AS actions,
                     p.ptw_type,
                     CASE
                         WHEN p.workflow_status = 'STARTED' AND (p.ended_datetime - SYSDATE) * 24 > 2
@@ -1552,20 +1535,8 @@ page 1 (
                          </a>'
                     END AS view_history_html,
                 
-                            -- Link button — always available, colour/count reflect existing links
-                        '<a href="' || apex_page.get_url(
-                                        p_page   => 19,
-                                        p_items  => 'P19_PERMIT_ID,P19_PERMIT_NUMBER',
-                                        p_values => p.permit_id || ',' || p.permit_number,
-                                        p_clear_cache => 19
-                                    ) || '"
-                             class="t-Button t-Button--noLabel t-Button--icon ' ||
-                             CASE WHEN ptw_pro.ptw_permit_link_pkg.get_link_count(p.permit_id) > 0
-                                  THEN 't-Button--success' ELSE 't-Button--normal' END ||
-                             ' ptw-action-btn"
-                             title="Linked Permits">
-                        <span class="t-Icon fa fa-link" aria-hidden="true"></span>
-                        </a>' || ptw_pro.ptw_link_pkg.links_button('PERMIT', p.permit_id) AS link_html
+                    -- Linked ATWs / DRAs
+                    ptw_pro.ptw_link_pkg.links_button('PERMIT', p.permit_id) AS link_html
                 FROM ptw_pro.ptw_lv_permits p
                 LEFT JOIN ptw_pro.ptw_lv_sites s ON s.site_id = p.site_id
                 WHERE
@@ -2314,6 +2285,43 @@ page 1 (
             }
             execution {
                 sequence: 10
+            }
+        )
+
+    )
+
+    dynamicAction refresh-after-linked-items (
+        name: Refresh after Linked Items
+        execution {
+            sequence: 50
+        }
+        when {
+            event: apexafterclosecanceldialog
+            selectionType: jQuerySelector
+            jquerySelector: body
+        }
+
+        action native-refresh (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @recent-permits
+            }
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+        action native-refresh_1 (
+            action: refresh
+            affectedElements {
+                selectionType: region
+                region: @recent-permits-mobile
+            }
+            execution {
+                sequence: 20
+                fireOnInit: false
             }
         )
 

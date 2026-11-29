@@ -107,7 +107,7 @@ wwv_flow_imp_page.create_page(
 '.atw-pop__dl      { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0; }',
 '.atw-pop__dl dt   { color: #6c757d; }',
 '.atw-pop__dl dd   { margin: 0; }',
-'.atw-pop__actions { display: flex; gap: 6px; align-items: center; margin-top: 12px;',
+'.atw-pop__actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px;',
 '                    padding-top: 10px; border-top: 1px solid #e6e6e6; }',
 '.atw-pop__actions .ptw-action-btns { justify-content: flex-start; }',
 '.atw-pop a:not(.t-Button) { color: #1a6cb5; font-weight: 600; text-decoration: none; }',
@@ -120,7 +120,7 @@ wwv_flow_imp_page.create_page(
 ,p_protection_level=>'C'
 ,p_page_component_map=>'22'
 ,p_created_on=>wwv_flow_imp.dz('20261128143916Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261129103816Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261129222821Z')
 ,p_created_by=>'PTW_PRO'
 ,p_last_updated_by=>'PTW_PRO'
 );
@@ -438,7 +438,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_lazy_loading=>true
 ,p_plug_source_type=>'NATIVE_MAP_REGION'
 ,p_created_on=>wwv_flow_imp.dz('20261128170026Z')
-,p_updated_on=>wwv_flow_imp.dz('20261129103816Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129222821Z')
 ,p_created_by=>'PTW_PRO'
 ,p_updated_by=>'PTW_PRO'
 );
@@ -456,7 +456,7 @@ wwv_flow_imp_page.create_map_region(
 ,p_legend_title=>'Key'
 ,p_legend_position=>'END'
 ,p_features=>'MOUSEWHEEL_ZOOM:SCALE_BAR:INFINITE_MAP'
-,p_updated_on=>wwv_flow_imp.dz('20261129100655Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129222821Z')
 ,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_map_region_layer(
@@ -486,7 +486,7 @@ wwv_flow_imp_page.create_map_region_layer(
 '                             p_items       => ''P38_ATW_ID'',',
 '                             p_values      => l.atw_id)',
 '       END AS atw_url,',
-'       ptw_pro.ptw_atw_action_btns(l.atw_id) AS actions_html',
+'       ptw_pro.ptw_atw_action_btns(l.atw_id, ''Y'') AS actions_html',
 'FROM   ptw_pro.ptw_lv_atw_locations_v l',
 'WHERE  l.location_status = ''CHECKED_OUT''      -- change per layer',
 'AND    l.latitude IS NOT NULL',
@@ -526,7 +526,7 @@ unistr('  <div class="atw-pop__sub">&HOLDER_EMPLOYER.{if HOLDER_MOBILE/} \00B7 <
 '</div>'))
 ,p_legend_adv_formatting=>false
 ,p_allow_hide=>true
-,p_updated_on=>wwv_flow_imp.dz('20261129100655Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129222821Z')
 ,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_map_region_layer(
@@ -556,7 +556,7 @@ wwv_flow_imp_page.create_map_region_layer(
 '                             p_items       => ''P38_ATW_ID'',',
 '                             p_values      => l.atw_id)',
 '       END AS atw_url,',
-'       ptw_pro.ptw_atw_action_btns(l.atw_id) AS actions_html',
+'       ptw_pro.ptw_atw_action_btns(l.atw_id, ''Y'') AS actions_html',
 'FROM   ptw_pro.ptw_lv_atw_locations_v l',
 'WHERE  l.location_status = ''NOT_CHECKED_OUT''      -- change per layer',
 'AND    l.latitude IS NOT NULL',
@@ -596,7 +596,7 @@ unistr('  <div class="atw-pop__sub">&HOLDER_EMPLOYER.{if HOLDER_MOBILE/} \00B7 <
 '</div>'))
 ,p_legend_adv_formatting=>false
 ,p_allow_hide=>true
-,p_updated_on=>wwv_flow_imp.dz('20261129100655Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129222821Z')
 ,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_map_region_layer(
@@ -626,7 +626,7 @@ wwv_flow_imp_page.create_map_region_layer(
 '                             p_items       => ''P38_ATW_ID'',',
 '                             p_values      => l.atw_id)',
 '       END AS atw_url,',
-'       ptw_pro.ptw_atw_action_btns(l.atw_id) AS actions_html',
+'       ptw_pro.ptw_atw_action_btns(l.atw_id, ''Y'') AS actions_html',
 'FROM   ptw_pro.ptw_lv_atw_locations_v l',
 'WHERE  l.location_status = ''ON_SITE''      -- change per layer',
 'AND    l.latitude IS NOT NULL',
@@ -666,7 +666,7 @@ unistr('  <div class="atw-pop__sub">&HOLDER_EMPLOYER.{if HOLDER_MOBILE/} \00B7 <
 '</div>'))
 ,p_legend_adv_formatting=>false
 ,p_allow_hide=>true
-,p_updated_on=>wwv_flow_imp.dz('20261129100655Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129222821Z')
 ,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_plug(

@@ -107,7 +107,7 @@ page 52 (
             .atw-pop__dl      { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0; }
             .atw-pop__dl dt   { color: #6c757d; }
             .atw-pop__dl dd   { margin: 0; }
-            .atw-pop__actions { display: flex; gap: 6px; align-items: center; margin-top: 12px;
+            .atw-pop__actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px;
                                 padding-top: 10px; border-top: 1px solid #e6e6e6; }
             .atw-pop__actions .ptw-action-btns { justify-content: flex-start; }
             .atw-pop a:not(.t-Button) { color: #1a6cb5; font-weight: 600; text-decoration: none; }
@@ -515,7 +515,7 @@ page 52 (
                                                  p_items       => 'P38_ATW_ID',
                                                  p_values      => l.atw_id)
                            END AS atw_url,
-                           ptw_pro.ptw_atw_action_btns(l.atw_id) AS actions_html
+                           ptw_pro.ptw_atw_action_btns(l.atw_id, 'Y') AS actions_html
                     FROM   ptw_pro.ptw_lv_atw_locations_v l
                     WHERE  l.location_status = 'CHECKED_OUT'      -- change per layer
                     AND    l.latitude IS NOT NULL
@@ -591,7 +591,7 @@ page 52 (
                                                  p_items       => 'P38_ATW_ID',
                                                  p_values      => l.atw_id)
                            END AS atw_url,
-                           ptw_pro.ptw_atw_action_btns(l.atw_id) AS actions_html
+                           ptw_pro.ptw_atw_action_btns(l.atw_id, 'Y') AS actions_html
                     FROM   ptw_pro.ptw_lv_atw_locations_v l
                     WHERE  l.location_status = 'NOT_CHECKED_OUT'      -- change per layer
                     AND    l.latitude IS NOT NULL
@@ -667,7 +667,7 @@ page 52 (
                                                  p_items       => 'P38_ATW_ID',
                                                  p_values      => l.atw_id)
                            END AS atw_url,
-                           ptw_pro.ptw_atw_action_btns(l.atw_id) AS actions_html
+                           ptw_pro.ptw_atw_action_btns(l.atw_id, 'Y') AS actions_html
                     FROM   ptw_pro.ptw_lv_atw_locations_v l
                     WHERE  l.location_status = 'ON_SITE'      -- change per layer
                     AND    l.latitude IS NOT NULL

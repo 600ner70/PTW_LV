@@ -287,7 +287,8 @@
                                   apex_page.get_url(p_page        => 53,
                                                     p_clear_cache => '53',
                                                     p_items       => 'P53_DOC_TYPE,P53_DOC_ID',
-                                                    p_values      => p_type || ',' || p_id)) || '"'
+                                                    p_values      => p_type || ',' || p_id,
+                                                    p_triggering_element => 'body')) || '"'
             || ' class="t-Button t-Button--noLabel t-Button--icon '
             || CASE WHEN l_count > 0 THEN 't-Button--success' ELSE 't-Button--normal' END
             || ' ptw-action-btn"'

@@ -35,7 +35,7 @@ wwv_flow_imp_page.create_page(
 ,p_protection_level=>'C'
 ,p_page_component_map=>'03'
 ,p_created_on=>wwv_flow_imp.dz('20261129202820Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261129213524Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261129221347Z')
 ,p_created_by=>'PTW_PRO'
 ,p_last_updated_by=>'PTW_PRO'
 );
@@ -226,14 +226,14 @@ wwv_flow_imp_page.create_page_button(
 ,p_button_name=>'ADD_LINK'
 ,p_static_id=>'add-link'
 ,p_button_action=>'SUBMIT'
-,p_button_template_options=>'#DEFAULT#'
-,p_button_template_id=>2349107722467437027
+,p_button_template_options=>'#DEFAULT#:t-Button--iconLeft'
+,p_button_template_id=>2082829544945815391
 ,p_button_is_hot=>'Y'
-,p_button_image_alt=>'Add Link'
+,p_button_image_alt=>'Create Link'
 ,p_icon_css_classes=>'fa-link'
 ,p_grid_new_row=>'Y'
 ,p_created_on=>wwv_flow_imp.dz('20261129205132Z')
-,p_updated_on=>wwv_flow_imp.dz('20261129205132Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129221233Z')
 ,p_created_by=>'PTW_PRO'
 ,p_updated_by=>'PTW_PRO'
 );
@@ -476,8 +476,8 @@ wwv_flow_imp_page.create_page_da_action(
 );
 wwv_flow_imp_page.create_page_process(
  p_id=>wwv_flow_imp.id(78181723317758014)
-,p_process_sequence=>10
-,p_process_point=>'ON_SUBMIT_BEFORE_COMPUTATION'
+,p_process_sequence=>30
+,p_process_point=>'AFTER_SUBMIT'
 ,p_process_type=>'NATIVE_PLSQL'
 ,p_process_name=>'Add link'
 ,p_static_id=>'add-link'
@@ -491,7 +491,7 @@ wwv_flow_imp_page.create_page_process(
 ,p_process_success_message=>'Link added.'
 ,p_internal_uid=>78181723317758014
 ,p_created_on=>wwv_flow_imp.dz('20261129205132Z')
-,p_updated_on=>wwv_flow_imp.dz('20261129205132Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129221347Z')
 ,p_created_by=>'PTW_PRO'
 ,p_updated_by=>'PTW_PRO'
 );
@@ -518,7 +518,7 @@ wwv_flow_imp_page.create_page_process(
 wwv_flow_imp_page.create_page_process(
  p_id=>wwv_flow_imp.id(78181810356758015)
 ,p_process_sequence=>20
-,p_process_point=>'ON_SUBMIT_BEFORE_COMPUTATION'
+,p_process_point=>'AFTER_SUBMIT'
 ,p_process_type=>'NATIVE_PLSQL'
 ,p_process_name=>'Remove link'
 ,p_static_id=>'remove-link'
@@ -534,7 +534,7 @@ wwv_flow_imp_page.create_page_process(
 ,p_process_success_message=>'Link removed.'
 ,p_internal_uid=>78181810356758015
 ,p_created_on=>wwv_flow_imp.dz('20261129205132Z')
-,p_updated_on=>wwv_flow_imp.dz('20261129205132Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129221347Z')
 ,p_created_by=>'PTW_PRO'
 ,p_updated_by=>'PTW_PRO'
 );
