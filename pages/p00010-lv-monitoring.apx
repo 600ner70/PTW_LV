@@ -700,7 +700,7 @@ page 10 (
     pageItem P10_MONITOR_DATE (
         type: textField
         label {
-            label: Date
+            label: Date & Time
             alignment: left
         }
         layout {
@@ -714,16 +714,16 @@ page 10 (
         appearance {
             template: @/optional-floating
             templateOptions: #DEFAULT#
-            formatMask: DD-MON-YYYY
+            formatMask: DD-MON-YYYY HH24:MI
             width: 30
-            valuePlaceholder: DD-MON-YYYY
+            valuePlaceholder: DD-MON-YYYY HH24:MI
         }
         validation {
             valueRequired: true
         }
         default {
             type: sqlQuerySingleValue
-            sqlQuerySingleValue: SELECT TO_CHAR(SYSDATE,'DD-MON-YYYY') FROM DUAL
+            sqlQuerySingleValue: SELECT TO_CHAR(SYSDATE,'DD-MON-YYYY HH24:MI') FROM DUAL
         }
     )
 
@@ -2017,7 +2017,7 @@ page 10 (
                         END LOOP;
                         :P10_MONITOR_NAME          := v_mon.monitor_name;
                         :P10_MONITORING_STATUS     := v_mon.monitoring_status;
-                        :P10_MONITOR_DATE          := TO_CHAR(v_mon.monitor_date, 'DD-MON-YYYY');
+                        :P10_MONITOR_DATE          := TO_CHAR(v_mon.monitor_date, 'DD-MON-YYYY HH24:MI');
                 
                         SELECT NVL(MAX(CASE WHEN check_number = 1 THEN 'Y' END), 'N'),
                                NVL(MAX(CASE WHEN check_number = 2 THEN 'Y' END), 'N'),
@@ -2052,7 +2052,7 @@ page 10 (
                 
                     ELSE
                         -- New record — set defaults only
-                        :P10_MONITOR_DATE               := TO_CHAR(SYSDATE, 'DD-MON-YYYY');
+                        :P10_MONITOR_DATE               := TO_CHAR(SYSDATE, 'DD-MON-YYYY HH24:MI');
                         :P10_MONITOR_SIGNATURE_DATA_URL := NULL;
                         :P10_MONITORING_STATUS := 'IN_PROGRESS';
                 
@@ -2124,7 +2124,7 @@ page 10 (
                             chk_warning_signs      = :P10_CHK_WARNING_SIGNS,
                             chk_warning_time       = :P10_CHK_WARNING_TIME,
                             monitor_name            = :P10_MONITOR_NAME,
-                            monitor_date            = TO_DATE(:P10_MONITOR_DATE, 'DD-MON-YYYY'),
+                            monitor_date            = TO_DATE(:P10_MONITOR_DATE, 'DD-MON-YYYY HH24:MI'),
                             monitor_latitude        = :APP_LATITUDE,
                             monitor_longitude       = :APP_LONGITUDE,
                             monitor_signature       = CASE WHEN v_sig IS NOT NULL THEN v_sig
@@ -2155,7 +2155,7 @@ page 10 (
                             :P10_CHK_ACCESS_EGRESS,      :P10_CHK_ACCESS_TIME,
                             :P10_CHK_WARNING_SIGNS,      :P10_CHK_WARNING_TIME,
                             :P10_MONITOR_NAME,
-                            TO_DATE(:P10_MONITOR_DATE, 'DD-MON-YYYY'),
+                            TO_DATE(:P10_MONITOR_DATE, 'DD-MON-YYYY HH24:MI'),
                             :APP_LATITUDE,               :APP_LONGITUDE,
                             v_sig,
                             CASE WHEN :REQUEST = 'SAVE_DRAFT' THEN

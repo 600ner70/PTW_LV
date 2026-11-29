@@ -644,7 +644,7 @@ unistr('// \2500\2500 Required star \2500\2500\2500\2500\2500\2500\2500\2500\250
 ,p_protection_level=>'C'
 ,p_page_component_map=>'16'
 ,p_created_on=>wwv_flow_imp.dz('20260511191026Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20260919130307Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261129111731Z')
 ,p_created_by=>'PTW_PRO'
 ,p_last_updated_by=>'PTW_PRO'
 );
@@ -1515,6 +1515,7 @@ wwv_flow_imp_page.create_page_process(
 '   v_na_lat        ptw_pro.ptw_signatures.latitude%TYPE;',
 '   v_na_lng        ptw_pro.ptw_signatures.longitude%TYPE;',
 '   v_na_auth_to_dt ptw_pro.ptw_signatures.auth_to_datetime%TYPE;  -- NEW',
+'   v_cancel_dt DATE;',
 'BEGIN',
 '    SELECT permit_number, workflow_status, ptw_type',
 '    INTO   :P17_PERMIT_NUMBER, :P17_WORKFLOW_STATUS, :P17_PTW_TYPE',
@@ -1526,8 +1527,9 @@ wwv_flow_imp_page.create_page_process(
 '    IF :P17_WORKFLOW_STATUS = ''CANCELLED'' THEN',
 '',
 '        ptw_pro.ptw_signature_pkg.get_signature(:P17_PERMIT_ID, ''CANCEL'',',
-'            :P17_CANCEL_PERSON_NAME, v_sig, v_na_mobile, v_na_company,',
-'            :P17_CANCEL_DATETIME, v_na_lat, v_na_lng, v_na_auth_to_dt);   -- CHANGED',
+'                                                :P17_CANCEL_PERSON_NAME, v_sig, v_na_mobile, v_na_company,',
+'                                                v_cancel_dt, v_na_lat, v_na_lng, v_na_auth_to_dt);',
+'                                                :P17_CANCEL_DATETIME := TO_CHAR(v_cancel_dt, ''DD-MON-YYYY HH24:MI'');',
 '',
 '        SELECT cancel_work_complete',
 '        INTO   :P17_CANCEL_WORK_COMPLETE',
@@ -1565,7 +1567,7 @@ wwv_flow_imp_page.create_page_process(
 ,p_process_when_type=>'ITEM_IS_NOT_NULL'
 ,p_internal_uid=>47751662520890038
 ,p_created_on=>wwv_flow_imp.dz('20260511204319Z')
-,p_updated_on=>wwv_flow_imp.dz('20260919130307Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129111731Z')
 ,p_created_by=>'PTW_PRO'
 ,p_updated_by=>'PTW_PRO'
 );

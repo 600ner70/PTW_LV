@@ -1506,6 +1506,7 @@ page 17 (
                    v_na_lat        ptw_pro.ptw_signatures.latitude%TYPE;
                    v_na_lng        ptw_pro.ptw_signatures.longitude%TYPE;
                    v_na_auth_to_dt ptw_pro.ptw_signatures.auth_to_datetime%TYPE;  -- NEW
+                   v_cancel_dt DATE;
                 BEGIN
                     SELECT permit_number, workflow_status, ptw_type
                     INTO   :P17_PERMIT_NUMBER, :P17_WORKFLOW_STATUS, :P17_PTW_TYPE
@@ -1517,8 +1518,9 @@ page 17 (
                     IF :P17_WORKFLOW_STATUS = 'CANCELLED' THEN
                 
                         ptw_pro.ptw_signature_pkg.get_signature(:P17_PERMIT_ID, 'CANCEL',
-                            :P17_CANCEL_PERSON_NAME, v_sig, v_na_mobile, v_na_company,
-                            :P17_CANCEL_DATETIME, v_na_lat, v_na_lng, v_na_auth_to_dt);   -- CHANGED
+                                                                :P17_CANCEL_PERSON_NAME, v_sig, v_na_mobile, v_na_company,
+                                                                v_cancel_dt, v_na_lat, v_na_lng, v_na_auth_to_dt);
+                                                                :P17_CANCEL_DATETIME := TO_CHAR(v_cancel_dt, 'DD-MON-YYYY HH24:MI');
                 
                         SELECT cancel_work_complete
                         INTO   :P17_CANCEL_WORK_COMPLETE

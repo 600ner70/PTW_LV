@@ -1024,7 +1024,7 @@
                              || '<div class="header-refs">';
             v_html := v_html || '<div>Permit No.: <strong>' || safe_val(v_permit_number) || '</strong></div>';
             v_html := v_html || '<div>Check: <strong>' || TO_CHAR(v_mon_num) || ' of ' || TO_CHAR(v_mon_count) || '</strong></div>';
-            v_html := v_html || '<div>Date: <strong>' || NVL(TO_CHAR(v_mon.monitor_date, 'DD-MON-YYYY'), '-') || '</strong></div>';
+            v_html := v_html || '<div>Date: <strong>' || NVL(TO_CHAR(v_mon.monitor_date, 'DD-MON-YYYY HH24:MI'), '-') || '</strong></div>';
             v_html := v_html || '</div></div>';
 
             v_html := v_html || '<div class="ptw-lv-section">'
@@ -1119,7 +1119,7 @@
         </div>
         <div class="ptw-lv-row">
             <div class="ptw-lv-label">Date:</div>
-            <div class="ptw-lv-value">' || fmt_date(v_mon.monitor_date) || '</div>
+            <div class="ptw-lv-value">' || fmt_datetime(v_mon.monitor_date) || '</div>
         </div>
         <div class="ptw-lv-row">
             <div class="ptw-lv-label">(Print) Signature:</div>

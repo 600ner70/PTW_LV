@@ -211,7 +211,7 @@ BEGIN
             <td colspan="2"><span class="dra-lbl">Engineer Name:</span> <span class="dra-v">' || val(r.engineer_name) || '</span></td></tr>
         <tr><td colspan="2"><span class="dra-lbl">Client Site:</span> <span class="dra-v">' || val(v_site_name) || '</span></td></tr>
         <tr><td><span class="dra-lbl">Job Number:</span> <span class="dra-v">' || val(r.job_number) || '</span></td>
-            <td><span class="dra-lbl">Date:</span> <span class="dra-v">' || TO_CHAR(r.assessment_date, 'DD/MM/YYYY') || '</span></td></tr>
+            <td><span class="dra-lbl">Date:</span> <span class="dra-v">' || TO_CHAR(r.assessment_date, 'DD-MON-YYYY') || '</span></td></tr>
         </tbody></table>');
 
     -- ================= Stage 1 =================

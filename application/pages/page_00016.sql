@@ -382,7 +382,7 @@ unistr('// \2500\2500 Declaration text update \2500\2500\2500\2500\2500\2500\250
 ,p_protection_level=>'C'
 ,p_page_component_map=>'16'
 ,p_created_on=>wwv_flow_imp.dz('20260429191554Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261010133310Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261129111510Z')
 ,p_created_by=>'PTW_PRO'
 ,p_last_updated_by=>'PTW_PRO'
 );
@@ -742,6 +742,7 @@ wwv_flow_imp_page.create_page_item(
 ,p_item_sequence=>60
 ,p_item_plug_id=>wwv_flow_imp.id(41970550498328836)
 ,p_prompt=>'Time / Date'
+,p_format_mask=>'DD-MON-YYYY HH24:MI'
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_begin_on_new_line=>'N'
@@ -754,7 +755,7 @@ wwv_flow_imp_page.create_page_item(
   'send_on_page_submit', 'Y',
   'show_line_breaks', 'N')).to_clob
 ,p_created_on=>wwv_flow_imp.dz('20260429194329Z')
-,p_updated_on=>wwv_flow_imp.dz('20260429194329Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129105257Z')
 ,p_created_by=>'PTW_PRO'
 ,p_updated_by=>'PTW_PRO'
 );
@@ -1442,6 +1443,7 @@ wwv_flow_imp_page.create_page_process(
 '    v_na_mobile     ptw_pro.ptw_signatures.mobile_no%TYPE;',
 '    v_na_company    ptw_pro.ptw_signatures.company_name%TYPE;',
 '    v_na_dt         DATE;',
+'    v_clear_dt      DATE;',
 '    v_na_auth_to_dt  ptw_pro.ptw_signatures.auth_to_datetime%TYPE; ',
 '    v_late_reason  ptw_pro.ptw_lv_permits.late_clear_reason%TYPE;',
 '    v_cleared_late ptw_pro.ptw_lv_permits.cleared_late%TYPE;',
@@ -1488,9 +1490,9 @@ wwv_flow_imp_page.create_page_process(
 '        :P16_IS_LATE           := v_cleared_late;',
 '        :P16_LATE_CLEAR_REASON := v_late_reason;',
 '        ptw_pro.ptw_signature_pkg.get_signature(:P16_PERMIT_ID, ''CLEAR'',',
-'            :P16_CLEAR_PERSON_NAME, v_sig, :P16_CLEAR_PERSON_MOBILE, :P16_CLEAR_COMPANY,',
-'            :P16_CLEAR_DATETIME, v_na_lat, v_na_lng, v_na_auth_to_dt);',
-'',
+'                                                :P16_CLEAR_PERSON_NAME, v_sig, :P16_CLEAR_PERSON_MOBILE, :P16_CLEAR_COMPANY,',
+'                                                v_clear_dt, v_na_lat, v_na_lng, v_na_auth_to_dt);',
+'                                                :P16_CLEAR_DATETIME := TO_CHAR(v_clear_dt, ''DD-MON-YYYY HH24:MI'');',
 '        SELECT clear_work_complete, clear_area_safe,',
 '               clear_isolations_removed, clear_system_reactivated',
 '        INTO   :P16_CLEAR_WORK_COMPLETE, :P16_CLEAR_AREA_SAFE,',
@@ -1521,7 +1523,7 @@ wwv_flow_imp_page.create_page_process(
 ,p_process_clob_language=>'PLSQL'
 ,p_internal_uid=>45755388825782505
 ,p_created_on=>wwv_flow_imp.dz('20260429194530Z')
-,p_updated_on=>wwv_flow_imp.dz('20261010133310Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129111510Z')
 ,p_created_by=>'PTW_PRO'
 ,p_updated_by=>'PTW_PRO'
 );

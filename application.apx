@@ -30,8 +30,9 @@ app PTW-PRO (
         addBuiltWithApexToFooter: false
     }
     appFormatMasks {
-        date: DS
-        timestamp: DS
+        date: DD-MON-YYYY HH24:MI
+        dateTime: DD-MON-YYYY HH24:MI
+        timestamp: DD-MON-YYYY HH24:MI TZR
         timestampTimeZone: DS
     }
     javaScript {
@@ -61,6 +62,9 @@ app PTW-PRO (
     }
     sessionManagement {
         sessionTimeoutWarning: 0
+    }
+    globalization {
+        translationMethod: textMessages
     }
     progressiveWebApp {
         installable: true

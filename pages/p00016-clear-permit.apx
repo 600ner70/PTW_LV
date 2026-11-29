@@ -725,6 +725,7 @@ page 16 (
         appearance {
             template: @/required-floating
             templateOptions: #DEFAULT#
+            formatMask: DD-MON-YYYY HH24:MI
         }
     )
 
@@ -1466,6 +1467,7 @@ page 16 (
                     v_na_mobile     ptw_pro.ptw_signatures.mobile_no%TYPE;
                     v_na_company    ptw_pro.ptw_signatures.company_name%TYPE;
                     v_na_dt         DATE;
+                    v_clear_dt      DATE;
                     v_na_auth_to_dt  ptw_pro.ptw_signatures.auth_to_datetime%TYPE; 
                     v_late_reason  ptw_pro.ptw_lv_permits.late_clear_reason%TYPE;
                     v_cleared_late ptw_pro.ptw_lv_permits.cleared_late%TYPE;
@@ -1512,9 +1514,9 @@ page 16 (
                         :P16_IS_LATE           := v_cleared_late;
                         :P16_LATE_CLEAR_REASON := v_late_reason;
                         ptw_pro.ptw_signature_pkg.get_signature(:P16_PERMIT_ID, 'CLEAR',
-                            :P16_CLEAR_PERSON_NAME, v_sig, :P16_CLEAR_PERSON_MOBILE, :P16_CLEAR_COMPANY,
-                            :P16_CLEAR_DATETIME, v_na_lat, v_na_lng, v_na_auth_to_dt);
-                
+                                                                :P16_CLEAR_PERSON_NAME, v_sig, :P16_CLEAR_PERSON_MOBILE, :P16_CLEAR_COMPANY,
+                                                                v_clear_dt, v_na_lat, v_na_lng, v_na_auth_to_dt);
+                                                                :P16_CLEAR_DATETIME := TO_CHAR(v_clear_dt, 'DD-MON-YYYY HH24:MI');
                         SELECT clear_work_complete, clear_area_safe,
                                clear_isolations_removed, clear_system_reactivated
                         INTO   :P16_CLEAR_WORK_COMPLETE, :P16_CLEAR_AREA_SAFE,
