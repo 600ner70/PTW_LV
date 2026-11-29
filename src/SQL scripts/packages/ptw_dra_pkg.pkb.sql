@@ -98,10 +98,10 @@
         IF p_dra_id IS NULL THEN
             INSERT INTO ptw_pro.ptw_lv_dra_assessments (
                 dra_type, site_id, site_details, job_number, engineer_name,
-                supervising_company, permit_id, started_latitude, started_longitude
+                supervising_company, started_latitude, started_longitude
             ) VALUES (
                 p_dra_type, p_site_id, p_site_details, p_job_number, p_engineer_name,
-                l_supervising, p_permit_id, p_latitude, p_longitude
+                l_supervising, p_latitude, p_longitude
             ) RETURNING dra_id, dra_number
               INTO p_dra_id, p_dra_number;
 
@@ -116,8 +116,7 @@
                    job_number          = p_job_number,
                    engineer_name       = p_engineer_name,
                    supervising_company = CASE WHEN dra_type = 'SUBCONTRACTOR'
-                                              THEN p_supervising_company END,
-                   permit_id           = p_permit_id
+                                              THEN p_supervising_company END
             WHERE  dra_id = p_dra_id
             RETURNING dra_number INTO p_dra_number;
 
@@ -414,9 +413,17 @@
         FROM   ptw_pro.ptw_lv_dra_assessments
         WHERE  dra_id             = p_dra_id
         AND    workflow_status    = 'COMPLETED'
-        AND    stage3_can_proceed = 'YES'
-        AND    (permit_id IS NULL OR permit_id = p_permit_id);
-        RETURN CASE WHEN l_count > 0 THEN 'Y' ELSE 'N' END;
+        AND    stage3_can_proceed = 'YES';
+
+        IF l_count = 0 THEN
+            RETURN 'N';
+        END IF;
+
+        -- Already linked to this permit, or allowed to be (same site, in date)
+        IF ptw_pro.ptw_link_pkg.is_linked('DRA', p_dra_id, 'PERMIT', p_permit_id) = 'Y' THEN
+            RETURN 'Y';
+        END IF;
+        RETURN ptw_pro.ptw_link_pkg.can_link('DRA', p_dra_id, 'PERMIT', p_permit_id);
     END can_use_for_permit;
 
     PROCEDURE link_to_permit(
@@ -427,15 +434,12 @@
         IF can_use_for_permit(p_dra_id, p_permit_id) = 'N' THEN
             RAISE_APPLICATION_ERROR(-20089,
                 'That DRA cannot be used: it must be completed, say work can proceed, '
-                || 'and not already belong to another permit.');
+                || 'be for the same site as the permit, and be in date.');
         END IF;
 
-        -- Bypasses the DRAFT-only edit rule deliberately: linking a
-        -- completed DRA to the permit it was done for is not an edit
-        -- of the assessment itself.
-        UPDATE ptw_pro.ptw_lv_dra_assessments
-        SET    permit_id = p_permit_id
-        WHERE  dra_id    = p_dra_id;
+        IF ptw_pro.ptw_link_pkg.is_linked('DRA', p_dra_id, 'PERMIT', p_permit_id) = 'N' THEN
+            ptw_pro.ptw_link_pkg.add_link('DRA', p_dra_id, 'PERMIT', p_permit_id);
+        END IF;
     END link_to_permit;
 
 END ptw_dra_pkg;

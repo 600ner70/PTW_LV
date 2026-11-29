@@ -23,10 +23,6 @@ wwv_flow_imp_shared.create_row_template(
 ,p_theme_id=>42
 ,p_theme_class_id=>3
 ,p_translate_this_template=>'N'
-,p_created_on=>wwv_flow_imp.dz('20260506182720Z')
-,p_updated_on=>wwv_flow_imp.dz('20260506182913Z')
-,p_created_by=>'PTW_PRO'
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp.component_end;
 end;

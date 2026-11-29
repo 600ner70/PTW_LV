@@ -1,5 +1,5 @@
 page 12 (
-    name: Site & Assessment Details
+    name: DRA Details
     alias: SITE-ASSESSMENT-DETAILS
     title: Site & Assessment Details
     appearance {
@@ -348,38 +348,6 @@ page 12 (
         }
     )
 
-    pageItem P12_PERMIT_ID (
-        type: popupLov
-        label {
-            label: Related Permit (optional)
-            alignment: left
-        }
-        lov {
-            type: sqlQuery
-            sqlQuery:
-                ```sql
-                SELECT permit_number || ' - ' || SUBSTR(work_description, 1, 80) d,
-                       permit_id r
-                FROM   ptw_pro.ptw_lv_permits
-                WHERE  workflow_status NOT IN ('COMPLETED', 'CANCELLED', 'LAPSED')
-                ORDER  BY created_date DESC
-                ```
-            displayExtraValues: false
-            nullDisplayValue: -- Select permit --
-        }
-        layout {
-            sequence: 70
-            region: @assessment-details
-            slot: regionBody
-            alignment: left
-        }
-        appearance {
-            template: @/optional-floating
-            templateOptions: #DEFAULT#
-            width: 30
-        }
-    )
-
     pageItem P12_SITE_DETAILS (
         type: textarea
         label {
@@ -427,9 +395,12 @@ page 12 (
             alignment: left
         }
         appearance {
-            template: @/optional-floating
+            template: @/required-floating
             templateOptions: #DEFAULT#
             width: 30
+        }
+        validation {
+            valueRequired: true
         }
     )
 
@@ -632,10 +603,10 @@ page 12 (
                 ```plsql
                 BEGIN
                     SELECT dra_number, dra_type, site_id, site_details, job_number,
-                           engineer_name, supervising_company, permit_id, workflow_status
+                           engineer_name, supervising_company, workflow_status
                     INTO   :P12_DRA_NUMBER, :P12_DRA_TYPE, :P12_SITE_ID, :P12_SITE_DETAILS,
                            :P12_JOB_NUMBER, :P12_ENGINEER_NAME, :P12_SUPERVISING_COMPANY,
-                           :P12_PERMIT_ID, :P12_WORKFLOW_STATUS
+                           :P12_WORKFLOW_STATUS
                     FROM   ptw_pro.ptw_lv_dra_assessments
                     WHERE  dra_id = :P12_DRA_ID;
                  
@@ -683,7 +654,7 @@ page 12 (
                         p_job_number          => :P12_JOB_NUMBER,
                         p_engineer_name       => :P12_ENGINEER_NAME,
                         p_supervising_company => :P12_SUPERVISING_COMPANY,
-                        p_permit_id           => :P12_PERMIT_ID,
+                        p_permit_id           => NULL,
                         p_latitude            => TO_NUMBER(:APP_LATITUDE),
                         p_longitude           => TO_NUMBER(:APP_LONGITUDE),
                         p_dra_number          => v_dra_number,

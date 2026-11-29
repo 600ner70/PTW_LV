@@ -25,10 +25,6 @@ wwv_flow_imp_shared.create_flow_process(
 ,p_process_clob_language=>'PLSQL'
 ,p_security_scheme=>'MUST_NOT_BE_PUBLIC_USER'
 ,p_version_scn=>'46527949500970'
-,p_created_on=>wwv_flow_imp.dz('20260318194635Z')
-,p_updated_on=>wwv_flow_imp.dz('20260318194635Z')
-,p_created_by=>'PTW_PRO'
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp.component_end;
 end;

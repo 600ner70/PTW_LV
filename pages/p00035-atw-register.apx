@@ -53,6 +53,7 @@ page 35 (
                        TO_CHAR(a.check_in_datetime,  'HH24:MI')     AS checked_in,
                        TO_CHAR(a.check_out_datetime, 'HH24:MI')     AS checked_out,
                        a.issuer_name,
+                       ptw_pro.ptw_link_pkg.links_button('ATW', a.atw_id) AS links_html,
                        CASE WHEN a.status IN ('DRAFT', 'REQUESTED')
                             THEN apex_page.get_url(p_page => 36, p_clear_cache => '36',
                                                    p_items => 'P36_ATW_ID', p_values => a.atw_id)
@@ -236,6 +237,25 @@ page 35 (
             }
         )
 
+        column LINKS_HTML (
+            type: plainText
+            heading {
+                heading: Links
+            }
+            layout {
+                sequence: 130
+            }
+            source {
+                dataType: STRING
+            }
+            advanced {
+                endUserAlias: M
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
         column LINK_URL (
             type: hidden
             heading {
@@ -301,52 +321,40 @@ page 35 (
                 rowsPerPage: 50
             }
 
-            displayColumn ATW_ID (
+            displayColumn ATW_NUMBER (
                 sequence: 1
             )
 
-            displayColumn ATW_NUMBER (
-                sequence: 2
-            )
-
-            displayColumn BADGE_CLASS (
-                sequence: 8
-            )
-
             displayColumn CHECKED_IN (
-                sequence: 9
-            )
-
-            displayColumn CHECKED_OUT (
-                sequence: 10
-            )
-
-            displayColumn EFFECTIVE_STATUS (
                 sequence: 6
             )
 
-            displayColumn HOLDER_EMPLOYER (
-                sequence: 4
+            displayColumn CHECKED_OUT (
+                sequence: 7
             )
 
-            displayColumn HOLDER_NAME (
+            displayColumn HOLDER_EMPLOYER (
                 sequence: 3
             )
 
-            displayColumn ISSUER_NAME (
-                sequence: 11
+            displayColumn HOLDER_NAME (
+                sequence: 2
             )
 
-            displayColumn LINK_URL (
-                sequence: 12
+            displayColumn ISSUER_NAME (
+                sequence: 8
+            )
+
+            displayColumn LINKS_HTML (
+                sequence: 9
             )
 
             displayColumn SITE_NAME (
-                sequence: 5
+                sequence: 4
             )
 
             displayColumn STATUS_LABEL (
-                sequence: 7
+                sequence: 5
             )
 
         )

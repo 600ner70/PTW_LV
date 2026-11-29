@@ -200,8 +200,6 @@ unistr('        statusIcon.innerHTML = ''\26A0'';'),
 ,p_read_only_when=>'P3_WORKFLOW_STATUS'
 ,p_read_only_when2=>'DRAFT'
 ,p_page_component_map=>'25'
-,p_last_updated_on=>wwv_flow_imp.dz('20260919124734Z')
-,p_last_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(27015615881886507)
@@ -216,8 +214,6 @@ wwv_flow_imp_page.create_page_plug(
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'expand_shortcuts', 'N',
   'output_as', 'HTML')).to_clob
-,p_updated_on=>wwv_flow_imp.dz('20260919124545Z')
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(26945876367347729)
@@ -235,8 +231,6 @@ wwv_flow_imp_page.create_page_plug(
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'expand_shortcuts', 'N',
   'output_as', 'HTML')).to_clob
-,p_updated_on=>wwv_flow_imp.dz('20260919124734Z')
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(52235549972814910)
@@ -257,8 +251,6 @@ wwv_flow_imp_page.create_page_plug(
 ,p_plug_source_type=>'NATIVE_DYNAMIC_CONTENT'
 ,p_plug_display_condition_type=>'ITEM_IS_NOT_NULL'
 ,p_plug_display_when_condition=>'P3_PERMIT_NUMBER'
-,p_updated_on=>wwv_flow_imp.dz('20260919124545Z')
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(8879376723853342)
@@ -280,10 +272,6 @@ wwv_flow_imp_page.create_page_plug(
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'expand_shortcuts', 'N',
   'output_as', 'HTML')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20260824211904Z')
-,p_updated_on=>wwv_flow_imp.dz('20260919124545Z')
-,p_created_by=>'PTW_PRO'
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(26947595929347746)
@@ -301,8 +289,6 @@ wwv_flow_imp_page.create_page_plug(
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'expand_shortcuts', 'N',
   'output_as', 'HTML')).to_clob
-,p_updated_on=>wwv_flow_imp.dz('20260919124545Z')
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(27017387018886524)
@@ -323,8 +309,6 @@ wwv_flow_imp_page.create_page_plug(
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'expand_shortcuts', 'N',
   'output_as', 'HTML')).to_clob
-,p_updated_on=>wwv_flow_imp.dz('20260919124545Z')
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(26945421637347725)
@@ -344,8 +328,6 @@ wwv_flow_imp_page.create_page_plug(
 ');'))
 ,p_lazy_loading=>false
 ,p_plug_source_type=>'NATIVE_DYNAMIC_CONTENT'
-,p_updated_on=>wwv_flow_imp.dz('20260919124545Z')
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_button(
  p_id=>wwv_flow_imp.id(27015706306886508)
@@ -360,8 +342,6 @@ wwv_flow_imp_page.create_page_button(
 ,p_button_image_alt=>'Back'
 ,p_button_position=>'PREVIOUS'
 ,p_button_redirect_url=>'f?p=&APP_ID.:2:&SESSION.::&DEBUG.:2:P2_PERMIT_ID:&P3_PERMIT_ID.'
-,p_updated_on=>wwv_flow_imp.dz('20260502204901Z')
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_button(
  p_id=>wwv_flow_imp.id(27015908062886510)
@@ -378,8 +358,6 @@ wwv_flow_imp_page.create_page_button(
 ,p_button_position=>'NEXT'
 ,p_warn_on_unsaved_changes=>null
 ,p_icon_css_classes=>'fa-arrow-right'
-,p_updated_on=>wwv_flow_imp.dz('20260906172849Z')
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_button(
  p_id=>wwv_flow_imp.id(27015845414886509)
@@ -395,8 +373,6 @@ wwv_flow_imp_page.create_page_button(
 ,p_button_position=>'NEXT'
 ,p_warn_on_unsaved_changes=>null
 ,p_security_scheme=>wwv_flow_imp.id(31533963716212424)
-,p_updated_on=>wwv_flow_imp.dz('20260318200244Z')
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_branch(
  p_id=>wwv_flow_imp.id(8878615829853335)
@@ -416,10 +392,6 @@ wwv_flow_imp_page.create_page_branch(
 '    AND    ts.section_code = ''EQUIPMENT_ISOLATION''',
 ')'))
 ,p_branch_condition_text=>'SQL'
-,p_created_on=>wwv_flow_imp.dz('20260820200823Z')
-,p_updated_on=>wwv_flow_imp.dz('20260823154826Z')
-,p_created_by=>'PTW_PRO'
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_branch(
  p_id=>wwv_flow_imp.id(27016855871886519)
@@ -439,8 +411,6 @@ wwv_flow_imp_page.create_page_branch(
 '    AND    ts.section_code = ''EQUIPMENT_ISOLATION''',
 ')'))
 ,p_branch_condition_text=>'SQL'
-,p_updated_on=>wwv_flow_imp.dz('20260823154826Z')
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_branch(
  p_id=>wwv_flow_imp.id(27016963816886520)
@@ -460,10 +430,6 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_HIDDEN'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'value_protected', 'N')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20260824221228Z')
-,p_updated_on=>wwv_flow_imp.dz('20260824221228Z')
-,p_created_by=>'PTW_PRO'
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(26945279075347723)
@@ -518,10 +484,6 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_HIDDEN'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'value_protected', 'N')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20260823154826Z')
-,p_updated_on=>wwv_flow_imp.dz('20260823154826Z')
-,p_created_by=>'PTW_PRO'
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(42197875323924531)
@@ -531,10 +493,6 @@ wwv_flow_imp_page.create_page_item(
 ,p_display_as=>'NATIVE_HIDDEN'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'value_protected', 'N')).to_clob
-,p_created_on=>wwv_flow_imp.dz('20260919124545Z')
-,p_updated_on=>wwv_flow_imp.dz('20260919124545Z')
-,p_created_by=>'PTW_PRO'
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(26945368522347724)
@@ -582,10 +540,6 @@ wwv_flow_imp_page.create_page_validation(
 ,p_validation_condition=>'NEXT_STEP'
 ,p_validation_condition_type=>'REQUEST_EQUALS_CONDITION'
 ,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
-,p_created_on=>wwv_flow_imp.dz('20260501142007Z')
-,p_updated_on=>wwv_flow_imp.dz('20260824225747Z')
-,p_created_by=>'PTW_PRO'
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_validation(
  p_id=>wwv_flow_imp.id(27016045833886511)
@@ -607,8 +561,6 @@ wwv_flow_imp_page.create_page_da_event(
 ,p_bind_type=>'bind'
 ,p_execution_type=>'IMMEDIATE'
 ,p_bind_event_type=>'click'
-,p_updated_on=>wwv_flow_imp.dz('20260824221615Z')
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_da_action(
  p_id=>wwv_flow_imp.id(30154011180398458)
@@ -625,8 +577,6 @@ wwv_flow_imp_page.create_page_da_action(
     'apex.item(''P3_CHECKLIST_JSON'').setValue(JSON.stringify(PTW.checklist.collect()));',
     'captureLocationThenSubmit(''NEXT_STEP'');',
     '')))).to_clob
-,p_updated_on=>wwv_flow_imp.dz('20260824221615Z')
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_da_event(
  p_id=>wwv_flow_imp.id(33350440547951418)
@@ -638,10 +588,6 @@ wwv_flow_imp_page.create_page_da_event(
 ,p_bind_type=>'bind'
 ,p_execution_type=>'IMMEDIATE'
 ,p_bind_event_type=>'click'
-,p_created_on=>wwv_flow_imp.dz('20260318200152Z')
-,p_updated_on=>wwv_flow_imp.dz('20260824221615Z')
-,p_created_by=>'PTW_PRO'
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_da_action(
  p_id=>wwv_flow_imp.id(33350512772951419)
@@ -655,10 +601,6 @@ wwv_flow_imp_page.create_page_da_action(
   'js_code', wwv_flow_string.join(wwv_flow_t_varchar2(
     'apex.item(''P3_CHECKLIST_JSON'').setValue(JSON.stringify(PTW.checklist.collect()));',
     'captureLocationThenSubmit(''SAVE_DRAFT'');')))).to_clob
-,p_created_on=>wwv_flow_imp.dz('20260318200152Z')
-,p_updated_on=>wwv_flow_imp.dz('20260824221615Z')
-,p_created_by=>'PTW_PRO'
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_process(
  p_id=>wwv_flow_imp.id(30143851377642707)
@@ -710,8 +652,6 @@ wwv_flow_imp_page.create_page_process(
 ,p_process_when=>'P3_PERMIT_ID'
 ,p_process_when_type=>'ITEM_IS_NOT_NULL'
 ,p_internal_uid=>30143851377642707
-,p_updated_on=>wwv_flow_imp.dz('20260820191834Z')
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_process(
  p_id=>wwv_flow_imp.id(8880044332853349)
@@ -726,10 +666,6 @@ wwv_flow_imp_page.create_page_process(
 'END;'))
 ,p_process_clob_language=>'PLSQL'
 ,p_internal_uid=>8880044332853349
-,p_created_on=>wwv_flow_imp.dz('20260824221615Z')
-,p_updated_on=>wwv_flow_imp.dz('20260824221615Z')
-,p_created_by=>'PTW_PRO'
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_process(
  p_id=>wwv_flow_imp.id(27016141402886512)
@@ -771,8 +707,6 @@ wwv_flow_imp_page.create_page_process(
 ,p_process_when=>'P3_PERMIT_ID'
 ,p_process_when_type=>'ITEM_IS_NOT_NULL'
 ,p_internal_uid=>27016141402886512
-,p_updated_on=>wwv_flow_imp.dz('20260919124546Z')
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_process(
  p_id=>wwv_flow_imp.id(27016268704886513)
@@ -809,8 +743,6 @@ wwv_flow_imp_page.create_page_process(
 ,p_process_success_message=>'Control measures and PPE saved successfully.'
 ,p_security_scheme=>wwv_flow_imp.id(31533963716212424)
 ,p_internal_uid=>27016268704886513
-,p_updated_on=>wwv_flow_imp.dz('20260829152350Z')
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp.component_end;
 end;

@@ -41,10 +41,6 @@ wwv_flow_imp_shared.create_list_of_values(
 ,p_display_column_name=>'DISPLAY_VALUE'
 ,p_default_sort_direction=>'ASC'
 ,p_version_scn=>'49919734007516'
-,p_created_on=>wwv_flow_imp.dz('20260321130849Z')
-,p_updated_on=>wwv_flow_imp.dz('20260707091753Z')
-,p_created_by=>'PTW_PRO'
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp.component_end;
 end;

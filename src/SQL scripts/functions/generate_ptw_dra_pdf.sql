@@ -11,7 +11,7 @@ IS
 
     r           ptw_pro.ptw_lv_dra_assessments%ROWTYPE;
     v_site_name ptw_pro.ptw_lv_sites.site_name%TYPE;
-    v_permit_no ptw_pro.ptw_lv_permits.permit_number%TYPE;
+    v_permit_no VARCHAR2(4000);
     v_title     VARCHAR2(100);
     v_logo_b64  CLOB;
     v_html      CLOB;
@@ -111,9 +111,13 @@ BEGIN
     IF r.site_id IS NOT NULL THEN
         SELECT MAX(site_name) INTO v_site_name FROM ptw_pro.ptw_lv_sites WHERE site_id = r.site_id;
     END IF;
-    IF r.permit_id IS NOT NULL THEN
-        SELECT MAX(permit_number) INTO v_permit_no FROM ptw_pro.ptw_lv_permits WHERE permit_id = r.permit_id;
-    END IF;
+
+    SELECT LISTAGG(k.to_ref, ', ' ON OVERFLOW TRUNCATE '...' WITHOUT COUNT) WITHIN GROUP (ORDER BY k.to_ref)
+    INTO   v_permit_no
+    FROM   ptw_pro.ptw_doc_links_v k
+    WHERE  k.from_type = 'DRA'
+    AND    k.from_id   = p_dra_id
+    AND    k.to_type   = 'PERMIT';
 
     v_title := CASE r.dra_type
                    WHEN 'SUBCONTRACTOR' THEN 'BGIS Subcontractor Dynamic Risk Assessment'
@@ -184,7 +188,7 @@ BEGIN
 
     -- ================= Header =================
     ap('<div class="dra-top"><div class="dra-refs">DRA No.: <b>' || esc(r.dra_number) || '</b>'
-       || CASE WHEN v_permit_no IS NOT NULL THEN ' &nbsp;|&nbsp; Related Permit: <b>' || esc(v_permit_no) || '</b>' END
+       || CASE WHEN v_permit_no IS NOT NULL THEN ' &nbsp;|&nbsp; Linked Permits: <b>' || esc(v_permit_no) || '</b>' END
        || CASE WHEN r.dra_type = 'SUBCONTRACTOR'
                THEN ' &nbsp;|&nbsp; Subcontractor: <b>' || esc(r.supervising_company) || '</b>' END
        || '</div><div class="dra-logo">');

@@ -27,10 +27,6 @@ wwv_flow_imp_shared.create_security_scheme(
 ,p_error_message=>'This permit type does not use Equipment Isolation - access denied.'
 ,p_version_scn=>'SH256:nObxceznut5mZtIcx-1VG5BV5K1dX6ps2wR_fo7dvgQ'
 ,p_caching=>'BY_USER_BY_PAGE_VIEW'
-,p_created_on=>wwv_flow_imp.dz('20260823155718Z')
-,p_updated_on=>wwv_flow_imp.dz('20260823155718Z')
-,p_created_by=>'PTW_PRO'
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp.component_end;
 end;

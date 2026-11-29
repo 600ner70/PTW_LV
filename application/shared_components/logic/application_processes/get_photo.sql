@@ -45,10 +45,6 @@ wwv_flow_imp_shared.create_flow_process(
 ,p_process_when=>'APPLICATION_PROCESS=GET_PHOTO'
 ,p_process_when_type=>'REQUEST_EQUALS_CONDITION'
 ,p_version_scn=>'46727925656725'
-,p_created_on=>wwv_flow_imp.dz('20260415211234Z')
-,p_updated_on=>wwv_flow_imp.dz('20260415211234Z')
-,p_created_by=>'PTW_PRO'
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp.component_end;
 end;

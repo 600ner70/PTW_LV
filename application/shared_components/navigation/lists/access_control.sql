@@ -17,10 +17,6 @@ wwv_flow_imp_shared.create_list(
 ,p_static_id=>'access-control'
 ,p_required_patch=>wwv_flow_imp.id(30176569585539888)
 ,p_version_scn=>'46397943190968'
-,p_created_on=>wwv_flow_imp.dz('20260228155401Z')
-,p_updated_on=>wwv_flow_imp.dz('20260228155401Z')
-,p_created_by=>'PTW_PRO'
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_shared.create_list_item(
  p_id=>wwv_flow_imp.id(30214264003539465)
@@ -31,10 +27,6 @@ wwv_flow_imp_shared.create_list_item(
 ,p_list_item_icon=>'fa-key'
 ,p_list_text_01=>'Change access control settings and disable access control'
 ,p_list_item_current_type=>'TARGET_PAGE'
-,p_created_on=>wwv_flow_imp.dz('20260228155401Z')
-,p_updated_on=>wwv_flow_imp.dz('20260228155401Z')
-,p_created_by=>'PTW_PRO'
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_shared.create_list_item(
  p_id=>wwv_flow_imp.id(30213810135539466)
@@ -45,10 +37,6 @@ wwv_flow_imp_shared.create_list_item(
 ,p_list_item_icon=>'fa-users'
 ,p_list_text_01=>'Set level of access for authenticated users of this application'
 ,p_list_item_current_type=>'TARGET_PAGE'
-,p_created_on=>wwv_flow_imp.dz('20260228155401Z')
-,p_updated_on=>wwv_flow_imp.dz('20260228155401Z')
-,p_created_by=>'PTW_PRO'
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp.component_end;
 end;

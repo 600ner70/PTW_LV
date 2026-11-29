@@ -386,19 +386,8 @@ page 11 (
                              <span class="t-Icon fa fa-ban" aria-hidden="true"></span>
                           </a>'
                     END ||
-                    -- Related permit, if linked
-                    CASE
-                        WHEN d.permit_id IS NOT NULL
-                        THEN '<a href="' || apex_page.get_url(
-                                    p_page   => 2,
-                                    p_items  => 'P2_PERMIT_ID',
-                                    p_values => d.permit_id
-                                ) || '"
-                             class="t-Button t-Button--noLabel t-Button--icon t-Button--normal ptw-action-btn"
-                             title="Related Permit">
-                             <span class="t-Icon fa fa-link" aria-hidden="true"></span>
-                          </a>'
-                    END ||
+                    -- Linked permits / ATWs
+                    ptw_pro.ptw_link_pkg.links_button('DRA', d.dra_id) ||
                     '</div>' AS actions
                 FROM   ptw_pro.ptw_lv_dra_assessments d
                 LEFT JOIN ptw_pro.ptw_lv_sites s ON s.site_id = d.site_id
@@ -803,19 +792,8 @@ page 11 (
                              <span class="t-Icon fa fa-ban" aria-hidden="true"></span>
                           </a>'
                     END AS cancel_html,
-                    -- Related permit, if linked
-                    CASE
-                        WHEN d.permit_id IS NOT NULL
-                        THEN '<a href="' || apex_page.get_url(
-                                    p_page   => 2,
-                                    p_items  => 'P2_PERMIT_ID',
-                                    p_values => d.permit_id
-                                ) || '"
-                             class="t-Button t-Button--noLabel t-Button--icon t-Button--normal ptw-action-btn"
-                             title="Related Permit">
-                             <span class="t-Icon fa fa-link" aria-hidden="true"></span>
-                          </a>'
-                    END AS link_html
+                    -- Linked permits / ATWs
+                    ptw_pro.ptw_link_pkg.links_button('DRA', d.dra_id) AS link_html
                 FROM   ptw_pro.ptw_lv_dra_assessments d
                 LEFT JOIN ptw_pro.ptw_lv_sites s ON s.site_id = d.site_id
                 WHERE  d.workflow_status != 'CANCELLED'

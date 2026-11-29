@@ -21,10 +21,6 @@ wwv_flow_imp_shared.create_security_scheme(
 ,p_error_message=>'You do not have permission to use this page.'
 ,p_version_scn=>'SH256:PjyOE336MGk6nJMXRSPvSJdvNhEDye4jPZ6HqjUmpfs'
 ,p_caching=>'BY_USER_BY_PAGE_VIEW'
-,p_created_on=>wwv_flow_imp.dz('20261017162247Z')
-,p_updated_on=>wwv_flow_imp.dz('20261017162323Z')
-,p_created_by=>'PTW_PRO'
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp.component_end;
 end;

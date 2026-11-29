@@ -18,10 +18,6 @@ wwv_flow_imp_shared.create_list_of_values(
 ,p_lov_query=>'.'||wwv_flow_imp.id(35799750662081781)||'.'
 ,p_location=>'STATIC'
 ,p_version_scn=>'46547617773438'
-,p_created_on=>wwv_flow_imp.dz('20260321131018Z')
-,p_updated_on=>wwv_flow_imp.dz('20260321131018Z')
-,p_created_by=>'PTW_PRO'
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_shared.create_static_lov_data(
  p_id=>wwv_flow_imp.id(35800037549081777)

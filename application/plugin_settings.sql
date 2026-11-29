@@ -13,10 +13,6 @@ wwv_flow_imp_shared.create_plugin_setting(
 ,p_plugin_type=>'DYNAMIC ACTION'
 ,p_plugin=>'NATIVE_OPEN_AI_ASSISTANT'
 ,p_version_scn=>'46251647959101'
-,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_updated_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_created_by=>'PERMITPRO'
-,p_updated_by=>'PERMITPRO'
 );
 wwv_flow_imp_shared.create_plugin_setting(
  p_id=>wwv_flow_imp.id(26411807586144576)
@@ -26,10 +22,6 @@ wwv_flow_imp_shared.create_plugin_setting(
   'display_as', 'POPUP',
   'mode', 'FULL')).to_clob
 ,p_version_scn=>'46251647959086'
-,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_updated_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_created_by=>'PERMITPRO'
-,p_updated_by=>'PERMITPRO'
 );
 wwv_flow_imp_shared.create_plugin_setting(
  p_id=>wwv_flow_imp.id(26410645930144571)
@@ -41,10 +33,6 @@ wwv_flow_imp_shared.create_plugin_setting(
   'show_on', 'FOCUS',
   'time_increment', '15')).to_clob
 ,p_version_scn=>'46251647959084'
-,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_updated_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_created_by=>'PERMITPRO'
-,p_updated_by=>'PERMITPRO'
 );
 wwv_flow_imp_shared.create_plugin_setting(
  p_id=>wwv_flow_imp.id(26412450836144578)
@@ -57,10 +45,6 @@ wwv_flow_imp_shared.create_plugin_setting(
   'match_mode', 'RELAX_HOUSE_NUMBER',
   'show_coordinates', 'N')).to_clob
 ,p_version_scn=>'46251647959099'
-,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_updated_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_created_by=>'PERMITPRO'
-,p_updated_by=>'PERMITPRO'
 );
 wwv_flow_imp_shared.create_plugin_setting(
  p_id=>wwv_flow_imp.id(26410349985144570)
@@ -69,10 +53,6 @@ wwv_flow_imp_shared.create_plugin_setting(
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'display_values_as', 'separated')).to_clob
 ,p_version_scn=>'46251647959084'
-,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_updated_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_created_by=>'PERMITPRO'
-,p_updated_by=>'PERMITPRO'
 );
 wwv_flow_imp_shared.create_plugin_setting(
  p_id=>wwv_flow_imp.id(26411520083144575)
@@ -82,10 +62,6 @@ wwv_flow_imp_shared.create_plugin_setting(
   'checked_value', 'Y',
   'unchecked_value', 'N')).to_clob
 ,p_version_scn=>'46251647959086'
-,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_updated_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_created_by=>'PERMITPRO'
-,p_updated_by=>'PERMITPRO'
 );
 wwv_flow_imp_shared.create_plugin_setting(
  p_id=>wwv_flow_imp.id(26412113620144577)
@@ -95,10 +71,6 @@ wwv_flow_imp_shared.create_plugin_setting(
   'default_icon', 'fa-star',
   'tooltip', '#VALUE#')).to_clob
 ,p_version_scn=>'46251647959089'
-,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_updated_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_created_by=>'PERMITPRO'
-,p_updated_by=>'PERMITPRO'
 );
 wwv_flow_imp_shared.create_plugin_setting(
  p_id=>wwv_flow_imp.id(26413601387144582)
@@ -109,10 +81,6 @@ wwv_flow_imp_shared.create_plugin_setting(
   'off_value', 'N',
   'on_value', 'Y')).to_clob
 ,p_version_scn=>'46251647959101'
-,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_updated_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_created_by=>'PERMITPRO'
-,p_updated_by=>'PERMITPRO'
 );
 wwv_flow_imp_shared.create_plugin_setting(
  p_id=>wwv_flow_imp.id(26411226682144574)
@@ -121,10 +89,6 @@ wwv_flow_imp_shared.create_plugin_setting(
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'match_mode', 'RELAX_HOUSE_NUMBER')).to_clob
 ,p_version_scn=>'46251647959086'
-,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_updated_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_created_by=>'PERMITPRO'
-,p_updated_by=>'PERMITPRO'
 );
 wwv_flow_imp_shared.create_plugin_setting(
  p_id=>wwv_flow_imp.id(26409758641144568)
@@ -133,10 +97,6 @@ wwv_flow_imp_shared.create_plugin_setting(
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'include_slider', 'Y')).to_clob
 ,p_version_scn=>'46251647958994'
-,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_updated_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_created_by=>'PERMITPRO'
-,p_updated_by=>'PERMITPRO'
 );
 wwv_flow_imp_shared.create_plugin_setting(
  p_id=>wwv_flow_imp.id(26412763991144579)
@@ -145,10 +105,6 @@ wwv_flow_imp_shared.create_plugin_setting(
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'actions_menu_structure', 'IG')).to_clob
 ,p_version_scn=>'46251647959100'
-,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_updated_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_created_by=>'PERMITPRO'
-,p_updated_by=>'PERMITPRO'
 );
 wwv_flow_imp_shared.create_plugin_setting(
  p_id=>wwv_flow_imp.id(26410999959144573)
@@ -157,30 +113,18 @@ wwv_flow_imp_shared.create_plugin_setting(
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'use_vector_tile_layers', 'Y')).to_clob
 ,p_version_scn=>'46251647959084'
-,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_updated_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_created_by=>'PERMITPRO'
-,p_updated_by=>'PERMITPRO'
 );
 wwv_flow_imp_shared.create_plugin_setting(
  p_id=>wwv_flow_imp.id(26410080447144569)
 ,p_plugin_type=>'WEB SOURCE TYPE'
 ,p_plugin=>'NATIVE_ADFBC'
 ,p_version_scn=>'46251647959048'
-,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_updated_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_created_by=>'PERMITPRO'
-,p_updated_by=>'PERMITPRO'
 );
 wwv_flow_imp_shared.create_plugin_setting(
  p_id=>wwv_flow_imp.id(26413348463144581)
 ,p_plugin_type=>'WEB SOURCE TYPE'
 ,p_plugin=>'NATIVE_BOSS'
 ,p_version_scn=>'46251647959101'
-,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_updated_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_created_by=>'PERMITPRO'
-,p_updated_by=>'PERMITPRO'
 );
 wwv_flow_imp.component_end;
 end;

@@ -110,7 +110,11 @@ SELECT l.atw_id,
            ELSE                  'no location recorded'
        END AS location_source,
        CASE WHEN l.loc_src IS NULL THEN 'No' ELSE 'Yes' END AS has_location,
-       (SELECT LISTAGG(p.permit_number, ', ') WITHIN GROUP (ORDER BY p.permit_number)
-        FROM   ptw_pro.ptw_lv_permits p
-        WHERE  p.atw_id = l.atw_id) AS permit_numbers
+       (SELECT LISTAGG(k.to_ref, ', ') WITHIN GROUP (ORDER BY k.to_ref)
+        FROM   ptw_pro.ptw_doc_links_v k
+        WHERE  k.from_type = 'ATW'
+        AND    k.from_id   = l.atw_id
+        AND    k.to_type   = 'PERMIT') AS permit_numbers
 FROM   located l;
+/
+

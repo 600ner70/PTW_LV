@@ -48,13 +48,9 @@ wwv_imp_workspace.create_flow(
 ,p_substitution_value_01=>'PTW_PRO'
 ,p_substitution_string_02=>'APP_ENV'
 ,p_substitution_value_02=>'DEV'
-,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261129115726Z')
-,p_created_by=>'PERMITPRO'
-,p_last_updated_by=>'PTW_PRO'
 ,p_file_prefix=>nvl(wwv_flow_application_install.get_static_app_file_prefix,'')
 ,p_files_version=>2461373121101
-,p_version_scn=>'51295883718417'
+,p_version_scn=>'51298968703494'
 ,p_print_server_type=>'NATIVE'
 ,p_file_storage=>'DB'
 ,p_is_pwa=>'Y'

@@ -1040,11 +1040,14 @@
     ) RETURN VARCHAR2 IS
         l_list VARCHAR2(4000);
     BEGIN
-        SELECT LISTAGG(permit_number, ', ') WITHIN GROUP (ORDER BY permit_number)
+        -- Person in Charge + linked permits that are still live
+        SELECT LISTAGG(k.to_ref, ', ') WITHIN GROUP (ORDER BY k.to_ref)
         INTO   l_list
-        FROM   ptw_pro.ptw_lv_permits
-        WHERE  atw_id = p_atw_id
-        AND    workflow_status IN ('AWAITING_AUTH', 'AUTHORISED', 'STARTED', 'SUSPENDED');
+        FROM   ptw_pro.ptw_doc_links_v k
+        WHERE  k.from_type = 'ATW'
+        AND    k.from_id   = p_atw_id
+        AND    k.to_type   = 'PERMIT'
+        AND    k.to_status IN ('AWAITING_AUTH', 'AUTHORISED', 'STARTED', 'SUSPENDED');
         RETURN l_list;
     END live_permit_numbers;
 

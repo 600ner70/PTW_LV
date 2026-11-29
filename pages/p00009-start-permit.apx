@@ -140,14 +140,15 @@ page 9 (
             sqlQuery:
                 ```sql
                 SELECT d.dra_number || ' - ' || d.engineer_name
-                       || ' - ' || TO_CHAR(d.signed_datetime, 'DD-MON HH24:MI') d,
-                       d.dra_id r
+                       || ' - ' || TO_CHAR(d.signed_datetime, 'DD-MON HH24:MI') AS d,
+                       d.dra_id                                                AS r
                 FROM   ptw_pro.ptw_lv_dra_assessments d
                 WHERE  d.workflow_status    = 'COMPLETED'
                 AND    d.stage3_can_proceed = 'YES'
-                AND    (   d.permit_id = :P9_PERMIT_ID
-                        OR (d.permit_id IS NULL AND d.signed_datetime >= SYSDATE - 1))
-                ORDER  BY CASE WHEN d.permit_id = :P9_PERMIT_ID THEN 0 ELSE 1 END,
+                AND    d.site_id = (SELECT p.site_id FROM ptw_pro.ptw_lv_permits p WHERE p.permit_id = :P9_PERMIT_ID)
+                AND    ptw_pro.ptw_dra_pkg.can_use_for_permit(d.dra_id, :P9_PERMIT_ID) = 'Y'
+                ORDER  BY CASE WHEN ptw_pro.ptw_link_pkg.is_linked('DRA', d.dra_id, 'PERMIT', :P9_PERMIT_ID) = 'Y'
+                               THEN 0 ELSE 1 END,
                           d.signed_datetime DESC
                 ```
             displayExtraValues: false

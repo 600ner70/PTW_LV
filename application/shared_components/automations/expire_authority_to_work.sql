@@ -21,10 +21,6 @@ wwv_flow_imp_shared.create_automation(
 ,p_result_type=>'ALWAYS'
 ,p_location=>'LOCAL'
 ,p_error_handling_type=>'ABORT'
-,p_created_on=>wwv_flow_imp.dz('20261017162646Z')
-,p_updated_on=>wwv_flow_imp.dz('20261103140309Z')
-,p_created_by=>'PTW_PRO'
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_shared.create_automation_action(
  p_id=>wwv_flow_imp.id(57340231123048875)
@@ -55,10 +51,6 @@ wwv_flow_imp_shared.create_automation_action(
 ,p_action_clob_language=>'PLSQL'
 ,p_location=>'LOCAL'
 ,p_stop_execution_on_error=>true
-,p_created_on=>wwv_flow_imp.dz('20261017162647Z')
-,p_updated_on=>wwv_flow_imp.dz('20261017162754Z')
-,p_created_by=>'PTW_PRO'
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp.component_end;
 end;

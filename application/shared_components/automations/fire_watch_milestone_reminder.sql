@@ -21,10 +21,6 @@ wwv_flow_imp_shared.create_automation(
 ,p_result_type=>'ALWAYS'
 ,p_location=>'LOCAL'
 ,p_error_handling_type=>'ABORT'
-,p_created_on=>wwv_flow_imp.dz('20260915210622Z')
-,p_updated_on=>wwv_flow_imp.dz('20260915210756Z')
-,p_created_by=>'PTW_PRO'
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_shared.create_automation_action(
  p_id=>wwv_flow_imp.id(43193052900591187)
@@ -138,10 +134,6 @@ wwv_flow_imp_shared.create_automation_action(
 ,p_location=>'LOCAL'
 ,p_error_message=>'Error sending fire watch push notifications. Please contact support.'
 ,p_stop_execution_on_error=>true
-,p_created_on=>wwv_flow_imp.dz('20260915210622Z')
-,p_updated_on=>wwv_flow_imp.dz('20260915210743Z')
-,p_created_by=>'PTW_PRO'
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp.component_end;
 end;

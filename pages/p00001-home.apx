@@ -788,8 +788,9 @@ page 1 (
                                   THEN 'Linked Permits (' || ptw_pro.ptw_permit_link_pkg.get_link_count(p.permit_id) || ')'
                                   ELSE 'Link to Another Permit' END ||
                              '">
-                             <span class="t-Icon fa fa-link" aria-hidden="true"></span>
-                         </a>' ||
+                            <span class="t-Icon fa fa-link" aria-hidden="true"></span>
+                            </a>' ||
+                            ptw_pro.ptw_link_pkg.links_button('PERMIT', p.permit_id) ||
                     '</div>' AS actions,
                     p.ptw_type,
                     CASE
@@ -1563,9 +1564,8 @@ page 1 (
                                   THEN 't-Button--success' ELSE 't-Button--normal' END ||
                              ' ptw-action-btn"
                              title="Linked Permits">
-                             <span class="t-Icon fa fa-link" aria-hidden="true"></span>
-                         </a>' AS link_html
-                
+                        <span class="t-Icon fa fa-link" aria-hidden="true"></span>
+                        </a>' || ptw_pro.ptw_link_pkg.links_button('PERMIT', p.permit_id) AS link_html
                 FROM ptw_pro.ptw_lv_permits p
                 LEFT JOIN ptw_pro.ptw_lv_sites s ON s.site_id = p.site_id
                 WHERE

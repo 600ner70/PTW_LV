@@ -56,10 +56,6 @@ wwv_flow_imp_shared.create_flow_computation(
 '    WHEN OTHERS THEN RETURN ''N'';',
 'END;'))
 ,p_version_scn=>'46857048022620'
-,p_created_on=>wwv_flow_imp.dz('20260504151925Z')
-,p_updated_on=>wwv_flow_imp.dz('20260504182445Z')
-,p_created_by=>'PTW_PRO'
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp.component_end;
 end;

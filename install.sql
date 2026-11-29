@@ -146,6 +146,7 @@ prompt --install
 @@application/pages/page_00050.sql
 @@application/pages/page_00051.sql
 @@application/pages/page_00052.sql
+@@application/pages/page_00053.sql
 @@application/pages/page_00300.sql
 @@application/pages/page_00301.sql
 @@application/pages/page_09999.sql

@@ -16,10 +16,6 @@ wwv_flow_imp_shared.create_flow_item(
 ,p_name=>'APP_LONGITUDE'
 ,p_protection_level=>'I'
 ,p_version_scn=>'46483335370242'
-,p_created_on=>wwv_flow_imp.dz('20260312210906Z')
-,p_updated_on=>wwv_flow_imp.dz('20260312210906Z')
-,p_created_by=>'PTW_PRO'
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp.component_end;
 end;

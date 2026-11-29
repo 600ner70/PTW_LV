@@ -1,0 +1,559 @@
+page 53 (
+    name: Linked Items
+    alias: LINKED-ITEMS
+    title: Linked Items
+    appearance {
+        pageMode: modalDialog
+        dialogTemplate: @/modal-dialog
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    javaScript {
+        executeWhenPageLoads:
+            ```javascript-browser
+            $( document ).on( "click", "#linked_items .js-remove-link", function () {
+                var linkId = this.getAttribute( "data-link-id" ),
+                    label  = this.getAttribute( "data-label" );
+                apex.message.confirm( "Remove the link to " + label + "?", function ( ok ) {
+                    if ( ok ) {
+                        apex.page.submit( { request: "REMOVE_LINK", set: { "P53_REMOVE_LINK_ID": linkId } } );
+                    }
+                } );
+            } );
+            ```
+    }
+    security {
+        authorizationScheme: @can-issue-atw
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+    }
+
+    region add-a-link (
+        name: Add a link
+        title: Add a link
+        type: staticContent
+        layout {
+            sequence: 90
+            slot: contentBody
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+    )
+
+    region buttons (
+        name: BUTTONS
+        type: staticContent
+        layout {
+            sequence: 100
+            slot: contentBody
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region linked-to (
+        name: LINKED TO
+        title: &P53_TITLE.
+        type: classicReport
+        source {
+            location: localDatabase
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT l.link_id,
+                       l.to_type_label,
+                       l.to_ref,
+                       l.to_detail,
+                       l.to_dates,
+                       INITCAP(REPLACE(l.to_status, '_', ' ')) AS to_status,
+                       l.link_role,
+                       -- Remove button only on active links whose items are still open and in date
+                       CASE WHEN l.link_id IS NOT NULL
+                             AND ptw_pro.ptw_link_pkg.can_remove(l.link_id, :P53_DOC_TYPE, :P53_DOC_ID) = 'Y' THEN
+                           '<button type="button" class="t-Button t-Button--noLabel t-Button--icon t-Button--danger t-Button--small js-remove-link"'
+                           || ' data-link-id="' || l.link_id || '"'
+                           || ' data-label="' || apex_escape.html_attribute(l.to_type_label || ' ' || l.to_ref) || '"'
+                           || ' title="Remove link" aria-label="Remove link">'
+                           || '<span class="t-Icon fa fa-unlink" aria-hidden="true"></span></button>'
+                       END AS remove_html
+                FROM   ptw_pro.ptw_doc_links_v l
+                WHERE  l.from_type = :P53_DOC_TYPE
+                AND    l.from_id   = :P53_DOC_ID
+                ORDER  BY l.to_type, l.to_ref
+                ```
+            pageItemsToSubmit: [
+                P53_DOC_ID
+                P53_DOC_TYPE
+            ]
+        }
+        layout {
+            sequence: 80
+            slot: contentBody
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+        advanced {
+            htmlDomId: linked_items
+        }
+        componentAppearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Report--altRowsDefault
+                t-Report--rowHighlight
+            ]
+        }
+        pagination {
+            type: nextAndPreviousLinks
+        }
+        messages {
+            whenNoDataFound: Nothing linked yet.
+        }
+
+        column LINK_ID (
+            reportColumnQueryId: 1
+            derivedColumn: N
+            type: hidden
+            layout {
+                sequence: 10
+            }
+        )
+
+        column LINK_ROLE (
+            reportColumnQueryId: 7
+            derivedColumn: N
+            heading {
+                heading: Role
+            }
+            layout {
+                sequence: 70
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column REMOVE_HTML (
+            reportColumnQueryId: 8
+            derivedColumn: N
+            layout {
+                sequence: 80
+            }
+            sorting {
+                sortable: false
+            }
+            security {
+                escapeSpecialChars: false
+            }
+        )
+
+        column TO_DATES (
+            reportColumnQueryId: 5
+            derivedColumn: N
+            heading {
+                heading: Date(s)
+            }
+            layout {
+                sequence: 50
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column TO_DETAIL (
+            reportColumnQueryId: 4
+            derivedColumn: N
+            heading {
+                heading: Details
+            }
+            layout {
+                sequence: 40
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column TO_REF (
+            reportColumnQueryId: 3
+            derivedColumn: N
+            heading {
+                heading: Reference
+            }
+            layout {
+                sequence: 30
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column TO_STATUS (
+            reportColumnQueryId: 6
+            derivedColumn: N
+            heading {
+                heading: Status
+            }
+            layout {
+                sequence: 60
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+        column TO_TYPE_LABEL (
+            reportColumnQueryId: 2
+            derivedColumn: N
+            heading {
+                heading: Type
+            }
+            layout {
+                sequence: 20
+            }
+            sorting {
+                sortable: false
+            }
+        )
+
+    )
+
+    pageItem P53_ADD_ID (
+        type: popupLov
+        label {
+            label: Choose
+            alignment: left
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT p.permit_number || ' - ' || SUBSTR(p.work_description, 1, 60) AS d,
+                       p.permit_id                                                    AS r
+                FROM   ptw_pro.ptw_lv_permits p
+                WHERE  :P53_ADD_TYPE = 'PERMIT'
+                AND    p.site_id     = :P53_SITE_ID
+                AND    p.workflow_status NOT IN ('COMPLETED', 'CANCELLED', 'LAPSED')
+                AND    ptw_pro.ptw_link_pkg.can_link(:P53_DOC_TYPE, :P53_DOC_ID, 'PERMIT', p.permit_id) = 'Y'
+                UNION ALL
+                SELECT NVL(a.atw_number, 'Not issued') || ' - ' || a.holder_name || ' (' || a.holder_employer || ') - '
+                       || TO_CHAR(a.valid_date, 'DD-MON-YYYY'),
+                       a.atw_id
+                FROM   ptw_pro.ptw_lv_atw a
+                WHERE  :P53_ADD_TYPE = 'ATW'
+                AND    a.site_id     = :P53_SITE_ID
+                AND    a.valid_date >= TRUNC(SYSDATE)
+                AND    ptw_pro.ptw_link_pkg.can_link(:P53_DOC_TYPE, :P53_DOC_ID, 'ATW', a.atw_id) = 'Y'
+                UNION ALL
+                SELECT NVL(d.dra_number, TO_CHAR(d.dra_id)) || ' - ' || d.engineer_name || ' - '
+                       || TO_CHAR(d.assessment_date, 'DD-MON-YYYY'),
+                       d.dra_id
+                FROM   ptw_pro.ptw_lv_dra_assessments d
+                WHERE  :P53_ADD_TYPE = 'DRA'
+                AND    d.site_id     = :P53_SITE_ID
+                AND    d.assessment_date >= TRUNC(SYSDATE)
+                AND    ptw_pro.ptw_link_pkg.can_link(:P53_DOC_TYPE, :P53_DOC_ID, 'DRA', d.dra_id) = 'Y'
+                ORDER  BY 1
+                ```
+            displayExtraValues: false
+            nullDisplayValue: -- Select --
+        }
+        cascadingLov {
+            parentItems: P53_ADD_TYPE
+        }
+        layout {
+            sequence: 20
+            region: @add-a-link
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional-floating
+            templateOptions: #DEFAULT#
+            width: 30
+        }
+    )
+
+    pageItem P53_ADD_TYPE (
+        type: radioGroup
+        label {
+            label: Link to a
+            alignment: left
+        }
+        settings {
+            noOfCols: 3
+        }
+        lov {
+            type: sqlQuery
+            sqlQuery:
+                ```sql
+                SELECT d, r
+                FROM  (SELECT 'Permit' AS d, 'PERMIT' AS r, 1 AS seq FROM dual UNION ALL
+                       SELECT 'ATW',          'ATW',          2        FROM dual UNION ALL
+                       SELECT 'DRA',          'DRA',          3        FROM dual)
+                WHERE  r <> :P53_DOC_TYPE
+                ORDER  BY seq
+                ```
+            displayExtraValues: false
+            displayNullValue: false
+        }
+        layout {
+            sequence: 10
+            region: @add-a-link
+            slot: regionBody
+            alignment: left
+        }
+        appearance {
+            template: @/optional
+            templateOptions: [
+                #DEFAULT#
+                t-Form-fieldContainer--radioButtonGroup
+            ]
+        }
+    )
+
+    pageItem P53_DOC_ID (
+        type: hidden
+        layout {
+            sequence: 40
+            slot: contentBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    pageItem P53_DOC_TYPE (
+        type: hidden
+        layout {
+            sequence: 30
+            slot: contentBody
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    pageItem P53_REMOVE_LINK_ID (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 70
+            slot: contentBody
+        }
+    )
+
+    pageItem P53_SITE_ID (
+        type: hidden
+        layout {
+            sequence: 50
+            slot: contentBody
+        }
+    )
+
+    pageItem P53_TITLE (
+        type: hidden
+        layout {
+            sequence: 60
+            slot: contentBody
+        }
+    )
+
+    button add-link (
+        buttonName: ADD_LINK
+        label: Add Link
+        layout {
+            sequence: 30
+            region: @add-a-link
+            slot: regionBody
+        }
+        appearance {
+            buttonTemplate: @/icon
+            hot: true
+            templateOptions: #DEFAULT#
+            icon: fa-link
+        }
+        behavior {
+            warnOnUnsavedChanges: doNotCheck
+        }
+    )
+
+    button close (
+        buttonName: CLOSE
+        label: Close
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: regionBody
+        }
+        appearance {
+            buttonTemplate: @/text
+            templateOptions: #DEFAULT#
+        }
+        behavior {
+            action: definedByDynamicAction
+        }
+    )
+
+    dynamicAction close-the-dialog (
+        name: Close the dialog
+        execution {
+            sequence: 10
+        }
+        when {
+            event: click
+            selectionType: button
+            button: @close
+        }
+
+        action native-dialog-cancel (
+            action: cancelDialog
+            execution {
+                sequence: 10
+                fireOnInit: false
+            }
+        )
+
+    )
+
+    validation link-allowed (
+        name: Link allowed
+        execution {
+            sequence: 10
+        }
+        validation {
+            type: functionBody
+            plsqlFunctionBody: RETURN ptw_pro.ptw_link_pkg.removal_problem(:P53_REMOVE_LINK_ID, :P53_DOC_TYPE, :P53_DOC_ID);
+        }
+        serverSideCondition {
+            whenButtonPressed: @add-link
+        }
+    )
+
+    validation link-can-be-removed (
+        name: Link can be removed
+        execution {
+            sequence: 20
+        }
+        validation {
+            type: functionBody
+            plsqlFunctionBody: RETURN ptw_pro.ptw_link_pkg.removal_problem(:P53_REMOVE_LINK_ID, :P53_DOC_TYPE, :P53_DOC_ID);
+        }
+        serverSideCondition {
+            type: request=Value
+            value: REMOVE_LINK
+        }
+    )
+
+    process add-link (
+        name: Add link
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                ptw_pro.ptw_link_pkg.add_link(
+                    p_type_1 => :P53_DOC_TYPE, p_id_1 => :P53_DOC_ID,
+                    p_type_2 => :P53_ADD_TYPE, p_id_2 => :P53_ADD_ID);
+                ```
+        }
+        execution {
+            sequence: 10
+            point: afterSubmit
+        }
+        successMessage {
+            successMessage: Link added.
+        }
+        advanced {
+            executionMappingIdentifier: 78181723317758014
+        }
+        serverSideCondition {
+            whenButtonPressed: @add-link
+        }
+    )
+
+    process load-item (
+        name: Load Item
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                ptw_pro.ptw_link_pkg.get_item_header(
+                    p_type    => :P53_DOC_TYPE,
+                    p_id      => :P53_DOC_ID,
+                    p_site_id => :P53_SITE_ID,
+                    p_title   => :P53_TITLE);
+                ```
+        }
+        execution {
+            sequence: 10
+            point: beforeHeader
+        }
+        advanced {
+            executionMappingIdentifier: 78047556493033743
+        }
+    )
+
+    process remove-link (
+        name: Remove link
+        type: executeCode
+        source {
+            plsqlCode:
+                ```plsql
+                ptw_pro.ptw_link_pkg.remove_link(
+                    p_link_id => :P53_REMOVE_LINK_ID,
+                    p_type    => :P53_DOC_TYPE,
+                    p_id      => :P53_DOC_ID);
+                ```
+        }
+        execution {
+            sequence: 20
+            point: afterSubmit
+        }
+        successMessage {
+            successMessage: Link removed.
+        }
+        advanced {
+            executionMappingIdentifier: 78181810356758015
+        }
+        serverSideCondition {
+            type: request=Value
+            value: REMOVE_LINK
+        }
+    )
+
+    branch (
+        name: Reload
+        execution {
+            sequence: 10
+        }
+        behavior {
+            target: {
+                page: 53
+                items: {
+                    P53_DOC_TYPE: &P53_DOC_TYPE.
+                    P53_DOC_ID: &P53_DOC_ID.
+                }
+                clearCache: 53
+            }
+        }
+    )
+
+)
+

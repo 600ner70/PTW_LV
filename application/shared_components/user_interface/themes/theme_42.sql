@@ -58,10 +58,6 @@ wwv_flow_imp_shared.create_theme(
 ,p_reference_id=>wwv_imp_util.get_subscription_id(4072363937200175119,2000,'universal-theme',8842.242)
 ,p_version_scn=>'SH256:aiybrzF0EDEwi-mwY_XaJv1oeSjqMNvXNm-cZnsOLdk'
 ,p_version_scn_master=>'UT_REFRESH_REQUIRED'
-,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_updated_on=>wwv_flow_imp.dz('20260920195339Z')
-,p_created_by=>'PERMITPRO'
-,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp.component_end;
 end;
