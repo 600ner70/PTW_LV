@@ -16,6 +16,10 @@ wwv_flow_imp_shared.create_flow_item(
 ,p_name=>'G_OVERRIDE_COMPANY_ID'
 ,p_protection_level=>'I'
 ,p_version_scn=>'47254835603203'
+,p_created_on=>wwv_flow_imp.dz('20260614125542Z')
+,p_updated_on=>wwv_flow_imp.dz('20260614125542Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp.component_end;
 end;

@@ -24,6 +24,10 @@ wwv_flow_imp_page.create_page(
 ,p_page_is_public_y_n=>'Y'
 ,p_protection_level=>'C'
 ,p_page_component_map=>'12'
+,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20260210191130Z')
+,p_created_by=>'PERMITPRO'
+,p_last_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(26420710248144620)
@@ -40,6 +44,10 @@ wwv_flow_imp_page.create_page_plug(
   'expand_shortcuts', 'N',
   'output_as', 'HTML',
   'show_line_breaks', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_updated_on=>wwv_flow_imp.dz('20260210191130Z')
+,p_created_by=>'PERMITPRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_button(
  p_id=>wwv_flow_imp.id(26422464668144630)
@@ -55,6 +63,10 @@ wwv_flow_imp_page.create_page_button(
 ,p_button_position=>'NEXT'
 ,p_grid_new_row=>'Y'
 ,p_grid_new_column=>'Y'
+,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_updated_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_created_by=>'PERMITPRO'
+,p_updated_by=>'PERMITPRO'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(26421629404144627)
@@ -75,6 +87,10 @@ wwv_flow_imp_page.create_page_item(
 ,p_is_persistent=>'N'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'submit_when_enter_pressed', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_updated_on=>wwv_flow_imp.dz('20260210191130Z')
+,p_created_by=>'PERMITPRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(26422043247144629)
@@ -94,6 +110,10 @@ wwv_flow_imp_page.create_page_item(
   'checked_value', '',
   'unchecked_value', '',
   'use_defaults', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_updated_on=>wwv_flow_imp.dz('20260210191130Z')
+,p_created_by=>'PERMITPRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(26421262257144626)
@@ -117,6 +137,10 @@ wwv_flow_imp_page.create_page_item(
   'submit_when_enter_pressed', 'N',
   'subtype', 'TEXT',
   'trim_spaces', 'BOTH')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_updated_on=>wwv_flow_imp.dz('20260210191130Z')
+,p_created_by=>'PERMITPRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_process(
  p_id=>wwv_flow_imp.id(26426542914144644)
@@ -129,6 +153,10 @@ wwv_flow_imp_page.create_page_process(
   'type', 'CLEAR_CACHE_CURRENT_PAGE')).to_clob
 ,p_error_display_location=>'INLINE_IN_NOTIFICATION'
 ,p_internal_uid=>26426542914144644
+,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_updated_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_created_by=>'PERMITPRO'
+,p_updated_by=>'PERMITPRO'
 );
 wwv_flow_imp_page.create_page_process(
  p_id=>wwv_flow_imp.id(26426184986144642)
@@ -142,6 +170,10 @@ wwv_flow_imp_page.create_page_process(
 ':P9999_REMEMBER := case when :P9999_USERNAME is not null then ''Y'' end;'))
 ,p_process_clob_language=>'PLSQL'
 ,p_internal_uid=>26426184986144642
+,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_updated_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_created_by=>'PERMITPRO'
+,p_updated_by=>'PERMITPRO'
 );
 wwv_flow_imp_page.create_page_process(
  p_id=>wwv_flow_imp.id(26422736729144631)
@@ -156,6 +188,10 @@ wwv_flow_imp_page.create_page_process(
   'type', 'PLSQL_PACKAGE')).to_clob
 ,p_error_display_location=>'INLINE_IN_NOTIFICATION'
 ,p_internal_uid=>26422736729144631
+,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_updated_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_created_by=>'PERMITPRO'
+,p_updated_by=>'PERMITPRO'
 );
 wwv_flow_imp_shared.create_invokeapi_comp_param(
  p_id=>wwv_flow_imp.id(26423710905144635)
@@ -168,6 +204,10 @@ wwv_flow_imp_shared.create_invokeapi_comp_param(
 ,p_display_sequence=>2
 ,p_value_type=>'ITEM'
 ,p_value=>'P9999_PASSWORD'
+,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_updated_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_created_by=>'PERMITPRO'
+,p_updated_by=>'PERMITPRO'
 );
 wwv_flow_imp_shared.create_invokeapi_comp_param(
  p_id=>wwv_flow_imp.id(26424219364144636)
@@ -179,6 +219,10 @@ wwv_flow_imp_shared.create_invokeapi_comp_param(
 ,p_has_default=>true
 ,p_display_sequence=>3
 ,p_value_type=>'API_DEFAULT'
+,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_updated_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_created_by=>'PERMITPRO'
+,p_updated_by=>'PERMITPRO'
 );
 wwv_flow_imp_shared.create_invokeapi_comp_param(
  p_id=>wwv_flow_imp.id(26423257498144633)
@@ -191,6 +235,10 @@ wwv_flow_imp_shared.create_invokeapi_comp_param(
 ,p_display_sequence=>1
 ,p_value_type=>'ITEM'
 ,p_value=>'P9999_USERNAME'
+,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_updated_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_created_by=>'PERMITPRO'
+,p_updated_by=>'PERMITPRO'
 );
 wwv_flow_imp_page.create_page_process(
  p_id=>wwv_flow_imp.id(26424671290144637)
@@ -205,6 +253,10 @@ wwv_flow_imp_page.create_page_process(
   'type', 'PLSQL_PACKAGE')).to_clob
 ,p_error_display_location=>'INLINE_IN_NOTIFICATION'
 ,p_internal_uid=>26424671290144637
+,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_updated_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_created_by=>'PERMITPRO'
+,p_updated_by=>'PERMITPRO'
 );
 wwv_flow_imp_shared.create_invokeapi_comp_param(
  p_id=>wwv_flow_imp.id(26425654199144641)
@@ -217,6 +269,10 @@ wwv_flow_imp_shared.create_invokeapi_comp_param(
 ,p_display_sequence=>2
 ,p_value_type=>'ITEM'
 ,p_value=>'P9999_REMEMBER'
+,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_updated_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_created_by=>'PERMITPRO'
+,p_updated_by=>'PERMITPRO'
 );
 wwv_flow_imp_shared.create_invokeapi_comp_param(
  p_id=>wwv_flow_imp.id(26425159867144639)
@@ -230,6 +286,10 @@ wwv_flow_imp_shared.create_invokeapi_comp_param(
 ,p_value_type=>'EXPRESSION'
 ,p_value_language=>'PLSQL'
 ,p_value=>'lower( :P9999_USERNAME )'
+,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_updated_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_created_by=>'PERMITPRO'
+,p_updated_by=>'PERMITPRO'
 );
 wwv_flow_imp.component_end;
 end;

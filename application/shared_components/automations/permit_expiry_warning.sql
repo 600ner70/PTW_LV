@@ -21,6 +21,10 @@ wwv_flow_imp_shared.create_automation(
 ,p_result_type=>'ALWAYS'
 ,p_location=>'LOCAL'
 ,p_error_handling_type=>'ABORT'
+,p_created_on=>wwv_flow_imp.dz('20260915205938Z')
+,p_updated_on=>wwv_flow_imp.dz('20261010135153Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_shared.create_automation_action(
  p_id=>wwv_flow_imp.id(43190719016550788)
@@ -87,6 +91,10 @@ wwv_flow_imp_shared.create_automation_action(
 ,p_location=>'LOCAL'
 ,p_error_message=>'Error sending permit expiry push notifications. Please contact support.'
 ,p_stop_execution_on_error=>true
+,p_created_on=>wwv_flow_imp.dz('20260915205938Z')
+,p_updated_on=>wwv_flow_imp.dz('20261010135149Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp.component_end;
 end;

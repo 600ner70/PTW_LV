@@ -16,6 +16,10 @@ wwv_flow_imp_shared.create_flow_item(
 ,p_name=>'G_ACTIVE_PERMIT_ID'
 ,p_protection_level=>'I'
 ,p_version_scn=>'SH256:h6AnkrOP4FcCv7MFgRZC3YKCPvo8EMkhU38svg5BhH8'
+,p_created_on=>wwv_flow_imp.dz('20260824200051Z')
+,p_updated_on=>wwv_flow_imp.dz('20260824200052Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp.component_end;
 end;

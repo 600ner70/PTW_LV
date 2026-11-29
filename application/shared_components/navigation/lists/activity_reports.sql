@@ -17,6 +17,10 @@ wwv_flow_imp_shared.create_list(
 ,p_static_id=>'activity-reports'
 ,p_required_patch=>wwv_flow_imp.id(30220641662532125)
 ,p_version_scn=>'46397943243544'
+,p_created_on=>wwv_flow_imp.dz('20260228155522Z')
+,p_updated_on=>wwv_flow_imp.dz('20260228155523Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_shared.create_list_item(
  p_id=>wwv_flow_imp.id(30304323820531333)
@@ -27,6 +31,10 @@ wwv_flow_imp_shared.create_list_item(
 ,p_list_item_icon=>'fa-exclamation'
 ,p_list_text_01=>'Report of errors logged by this application'
 ,p_list_item_current_type=>'TARGET_PAGE'
+,p_created_on=>wwv_flow_imp.dz('20260228155523Z')
+,p_updated_on=>wwv_flow_imp.dz('20260228155523Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_shared.create_list_item(
  p_id=>wwv_flow_imp.id(30305478802531329)
@@ -43,6 +51,10 @@ wwv_flow_imp_shared.create_list_item(
 'and l.application_id = :APP_ID'))
 ,p_list_text_01=>'Report of automation executions and messages logged by this application'
 ,p_list_item_current_type=>'TARGET_PAGE'
+,p_created_on=>wwv_flow_imp.dz('20260228155523Z')
+,p_updated_on=>wwv_flow_imp.dz('20260228155523Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_shared.create_list_item(
  p_id=>wwv_flow_imp.id(30303594302531335)
@@ -53,6 +65,10 @@ wwv_flow_imp_shared.create_list_item(
 ,p_list_item_icon=>'fa-area-chart'
 ,p_list_text_01=>'View application activity metrics'
 ,p_list_item_current_type=>'TARGET_PAGE'
+,p_created_on=>wwv_flow_imp.dz('20260228155522Z')
+,p_updated_on=>wwv_flow_imp.dz('20260228155522Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_shared.create_list_item(
  p_id=>wwv_flow_imp.id(30304678537531332)
@@ -63,6 +79,10 @@ wwv_flow_imp_shared.create_list_item(
 ,p_list_item_icon=>'fa-file-chart'
 ,p_list_text_01=>'Report of activity and performance by application page'
 ,p_list_item_current_type=>'TARGET_PAGE'
+,p_created_on=>wwv_flow_imp.dz('20260228155523Z')
+,p_updated_on=>wwv_flow_imp.dz('20260228155523Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_shared.create_list_item(
  p_id=>wwv_flow_imp.id(30305019572531330)
@@ -73,6 +93,10 @@ wwv_flow_imp_shared.create_list_item(
 ,p_list_item_icon=>'fa-file-search'
 ,p_list_text_01=>'Report of each page view by user including date of access and elapsed time'
 ,p_list_item_current_type=>'TARGET_PAGE'
+,p_created_on=>wwv_flow_imp.dz('20260228155523Z')
+,p_updated_on=>wwv_flow_imp.dz('20260228155523Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_shared.create_list_item(
  p_id=>wwv_flow_imp.id(30303973675531334)
@@ -83,6 +107,10 @@ wwv_flow_imp_shared.create_list_item(
 ,p_list_item_icon=>'fa-user-chart'
 ,p_list_text_01=>'Report of page views aggregated by user'
 ,p_list_item_current_type=>'TARGET_PAGE'
+,p_created_on=>wwv_flow_imp.dz('20260228155522Z')
+,p_updated_on=>wwv_flow_imp.dz('20260228155522Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp.component_end;
 end;

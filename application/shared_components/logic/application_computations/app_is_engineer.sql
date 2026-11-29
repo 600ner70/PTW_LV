@@ -32,6 +32,10 @@ wwv_flow_imp_shared.create_flow_computation(
 '    RETURN CASE WHEN v_count > 0 THEN ''Y'' ELSE ''N'' END;',
 'END;'))
 ,p_version_scn=>'46857048030146'
+,p_created_on=>wwv_flow_imp.dz('20260504150514Z')
+,p_updated_on=>wwv_flow_imp.dz('20260504182454Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp.component_end;
 end;

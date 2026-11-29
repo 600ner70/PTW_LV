@@ -16,6 +16,10 @@ wwv_flow_imp_shared.create_flow_item(
 ,p_name=>'APP_IS_AUTHORISER'
 ,p_protection_level=>'I'
 ,p_version_scn=>'SH256:a0rSTtBggVbYzmgq4QP7JP7yvARcXcvIAX2KeLKJRxo'
+,p_created_on=>wwv_flow_imp.dz('20260920211757Z')
+,p_updated_on=>wwv_flow_imp.dz('20260920211757Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp.component_end;
 end;

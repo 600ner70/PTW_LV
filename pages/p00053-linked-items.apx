@@ -440,7 +440,7 @@ page 53 (
         }
         validation {
             type: functionBody
-            plsqlFunctionBody: RETURN ptw_pro.ptw_link_pkg.removal_problem(:P53_REMOVE_LINK_ID, :P53_DOC_TYPE, :P53_DOC_ID);
+            plsqlFunctionBody: RETURN ptw_pro.ptw_link_pkg.link_problem(:P53_DOC_TYPE, :P53_DOC_ID, :P53_ADD_TYPE, :P53_ADD_ID);
         }
         serverSideCondition {
             whenButtonPressed: @add-link

@@ -34,6 +34,10 @@ wwv_flow_imp_shared.create_security_scheme(
 ,p_error_message=>'Insufficient privileges - you must be an Administrator or User Support Admin to access this page.'
 ,p_version_scn=>'46647445791035'
 ,p_caching=>'BY_USER_BY_PAGE_VIEW'
+,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_updated_on=>wwv_flow_imp.dz('20260403125213Z')
+,p_created_by=>'PERMITPRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp.component_end;
 end;

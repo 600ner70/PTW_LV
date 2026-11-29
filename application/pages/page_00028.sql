@@ -32,6 +32,10 @@ wwv_flow_imp_page.create_page(
 ,p_required_role=>wwv_flow_imp.id(52412848522131878)
 ,p_protection_level=>'C'
 ,p_page_component_map=>'25'
+,p_created_on=>wwv_flow_imp.dz('20260621101737Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20260621163914Z')
+,p_created_by=>'PTW_PRO'
+,p_last_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(52494859514962707)
@@ -47,6 +51,10 @@ wwv_flow_imp_page.create_page_plug(
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'expand_shortcuts', 'N',
   'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260621104039Z')
+,p_updated_on=>wwv_flow_imp.dz('20260621110118Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(52495180908962710)
@@ -60,6 +68,10 @@ wwv_flow_imp_page.create_page_plug(
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'expand_shortcuts', 'N',
   'output_as', 'HTML')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260621104833Z')
+,p_updated_on=>wwv_flow_imp.dz('20260621104833Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_plug(
  p_id=>wwv_flow_imp.id(52494724784962706)
@@ -86,6 +98,10 @@ wwv_flow_imp_page.create_page_plug(
 'END;'))
 ,p_lazy_loading=>false
 ,p_plug_source_type=>'NATIVE_DYNAMIC_CONTENT'
+,p_created_on=>wwv_flow_imp.dz('20260621104039Z')
+,p_updated_on=>wwv_flow_imp.dz('20260621110139Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_button(
  p_id=>wwv_flow_imp.id(52495371259962712)
@@ -99,6 +115,10 @@ wwv_flow_imp_page.create_page_button(
 ,p_button_template_id=>4072362960822175091
 ,p_button_image_alt=>'View All Companies'
 ,p_button_position=>'PREVIOUS'
+,p_created_on=>wwv_flow_imp.dz('20260621104833Z')
+,p_updated_on=>wwv_flow_imp.dz('20260621104833Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_button(
  p_id=>wwv_flow_imp.id(52495220439962711)
@@ -113,6 +133,10 @@ wwv_flow_imp_page.create_page_button(
 ,p_button_is_hot=>'Y'
 ,p_button_image_alt=>'Set Active Company'
 ,p_button_position=>'NEXT'
+,p_created_on=>wwv_flow_imp.dz('20260621104833Z')
+,p_updated_on=>wwv_flow_imp.dz('20260621104833Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_branch(
  p_id=>wwv_flow_imp.id(52495602273962715)
@@ -121,6 +145,10 @@ wwv_flow_imp_page.create_page_branch(
 ,p_branch_point=>'AFTER_PROCESSING'
 ,p_branch_type=>'REDIRECT_URL'
 ,p_branch_sequence=>10
+,p_created_on=>wwv_flow_imp.dz('20260621105145Z')
+,p_updated_on=>wwv_flow_imp.dz('20260621105145Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(52494935017962708)
@@ -148,6 +176,10 @@ wwv_flow_imp_page.create_page_item(
 ,p_lov_display_extra=>'YES'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
   'page_action_on_selection', 'NONE')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260621104039Z')
+,p_updated_on=>wwv_flow_imp.dz('20260621163530Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(52495028573962709)
@@ -187,6 +219,10 @@ wwv_flow_imp_page.create_page_item(
   'format', 'PLAIN',
   'send_on_page_submit', 'Y',
   'show_line_breaks', 'Y')).to_clob
+,p_created_on=>wwv_flow_imp.dz('20260621104039Z')
+,p_updated_on=>wwv_flow_imp.dz('20260621104039Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_process(
  p_id=>wwv_flow_imp.id(52495491439962713)
@@ -204,6 +240,10 @@ wwv_flow_imp_page.create_page_process(
 ,p_process_when_button_id=>wwv_flow_imp.id(52495220439962711)
 ,p_process_success_message=>'Set new Active Company.'
 ,p_internal_uid=>52495491439962713
+,p_created_on=>wwv_flow_imp.dz('20260621104833Z')
+,p_updated_on=>wwv_flow_imp.dz('20260621163914Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_page.create_page_process(
  p_id=>wwv_flow_imp.id(52495536478962714)
@@ -221,6 +261,10 @@ wwv_flow_imp_page.create_page_process(
 ,p_process_when_button_id=>wwv_flow_imp.id(52495371259962712)
 ,p_process_success_message=>'Cleared Company.'
 ,p_internal_uid=>52495536478962714
+,p_created_on=>wwv_flow_imp.dz('20260621104925Z')
+,p_updated_on=>wwv_flow_imp.dz('20260621163914Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp.component_end;
 end;

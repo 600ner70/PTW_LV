@@ -57,6 +57,10 @@ wwv_flow_imp_shared.create_authentication(
 ,p_use_secure_cookie_yn=>'N'
 ,p_ras_mode=>0
 ,p_version_scn=>'49905620414658'
+,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_updated_on=>wwv_flow_imp.dz('20260705185732Z')
+,p_created_by=>'PERMITPRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp.component_end;
 end;

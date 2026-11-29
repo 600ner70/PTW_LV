@@ -16,6 +16,10 @@ wwv_flow_imp_shared.create_list(
 ,p_name=>'Navigation Bar'
 ,p_static_id=>'navigation-bar'
 ,p_version_scn=>'46397943140685'
+,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_updated_on=>wwv_flow_imp.dz('20260228155224Z')
+,p_created_by=>'PERMITPRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_shared.create_list_item(
  p_id=>wwv_flow_imp.id(26428348409144655)
@@ -26,6 +30,10 @@ wwv_flow_imp_shared.create_list_item(
 ,p_list_item_icon=>'fa-user'
 ,p_list_text_02=>'has-username'
 ,p_list_item_current_type=>'TARGET_PAGE'
+,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_updated_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_created_by=>'PERMITPRO'
+,p_updated_by=>'PERMITPRO'
 );
 wwv_flow_imp_shared.create_list_item(
  p_id=>wwv_flow_imp.id(26767822754546617)
@@ -36,6 +44,10 @@ wwv_flow_imp_shared.create_list_item(
 ,p_list_item_icon=>'fa-cloud-download'
 ,p_list_text_02=>'a-pwaInstall'
 ,p_list_item_current_type=>'NEVER'
+,p_created_on=>wwv_flow_imp.dz('20260209205526Z')
+,p_updated_on=>wwv_flow_imp.dz('20260209205526Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_shared.create_list_item(
  p_id=>wwv_flow_imp.id(26428865754144657)
@@ -46,6 +58,10 @@ wwv_flow_imp_shared.create_list_item(
 ,p_list_item_disp_cond_type=>'USER_IS_NOT_PUBLIC_USER'
 ,p_parent_list_item_id=>wwv_flow_imp.id(26428348409144655)
 ,p_list_item_current_type=>'TARGET_PAGE'
+,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_updated_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_created_by=>'PERMITPRO'
+,p_updated_by=>'PERMITPRO'
 );
 wwv_flow_imp_shared.create_list_item(
  p_id=>wwv_flow_imp.id(30175562669549154)
@@ -57,6 +73,10 @@ wwv_flow_imp_shared.create_list_item(
 ,p_parent_list_item_id=>wwv_flow_imp.id(26428348409144655)
 ,p_required_patch=>wwv_flow_imp.id(30169159405549206)
 ,p_list_item_current_type=>'TARGET_PAGE'
+,p_created_on=>wwv_flow_imp.dz('20260228155224Z')
+,p_updated_on=>wwv_flow_imp.dz('20260228155224Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_shared.create_list_item(
  p_id=>wwv_flow_imp.id(26429208120144658)
@@ -68,6 +88,10 @@ wwv_flow_imp_shared.create_list_item(
 ,p_list_item_disp_cond_type=>'USER_IS_NOT_PUBLIC_USER'
 ,p_parent_list_item_id=>wwv_flow_imp.id(26428348409144655)
 ,p_list_item_current_type=>'TARGET_PAGE'
+,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_updated_on=>wwv_flow_imp.dz('20260207174826Z')
+,p_created_by=>'PERMITPRO'
+,p_updated_by=>'PERMITPRO'
 );
 wwv_flow_imp.component_end;
 end;

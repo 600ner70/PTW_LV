@@ -23,6 +23,10 @@ wwv_flow_imp_shared.create_automation(
 ,p_use_local_sync_table=>false
 ,p_commit_each_row=>false
 ,p_error_handling_type=>'ABORT'
+,p_created_on=>wwv_flow_imp.dz('20260421214017Z')
+,p_updated_on=>wwv_flow_imp.dz('20260719143826Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp_shared.create_automation_action(
  p_id=>wwv_flow_imp.id(41993103023541885)
@@ -51,6 +55,10 @@ wwv_flow_imp_shared.create_automation_action(
 ,p_location=>'LOCAL'
 ,p_error_message=>'Error with permit clear-up job. Please contact support.'
 ,p_stop_execution_on_error=>true
+,p_created_on=>wwv_flow_imp.dz('20260421214017Z')
+,p_updated_on=>wwv_flow_imp.dz('20260719143820Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp.component_end;
 end;

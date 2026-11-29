@@ -17,6 +17,10 @@ wwv_imp_workspace.create_credential(
 ,p_static_id=>'App_105_Push_Notifications_Credentials'
 ,p_authentication_type=>'KEY_PAIR'
 ,p_prompt_on_install=>false
+,p_created_on=>wwv_flow_imp.dz('20260228155224Z')
+,p_updated_on=>wwv_flow_imp.dz('20260228155225Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp.component_end;
 end;

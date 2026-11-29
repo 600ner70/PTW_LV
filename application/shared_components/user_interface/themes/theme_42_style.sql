@@ -22,6 +22,10 @@ wwv_flow_imp_shared.create_theme_style(
 ,p_theme_roller_config=>'{"classes":[],"vars":{"@g_Accent-OG":"#a19898"},"customCSS":"","useCustomLess":"N"}'
 ,p_theme_roller_output_file_url=>'#THEME_DB_FILES#26968357419599433.css'
 ,p_theme_roller_read_only=>false
+,p_created_on=>wwv_flow_imp.dz('20260210191734Z')
+,p_updated_on=>wwv_flow_imp.dz('20260210191734Z')
+,p_created_by=>'PTW_PRO'
+,p_updated_by=>'PTW_PRO'
 );
 wwv_flow_imp.component_end;
 end;
