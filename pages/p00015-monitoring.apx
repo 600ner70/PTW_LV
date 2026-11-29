@@ -172,7 +172,7 @@ page 15 (
                 sequence: 50
             }
             appearance {
-                formatMask: DD-MON-YYYY
+                formatMask: DD-MON-YYYY HH24:MI
             }
             source {
                 dataType: DATE

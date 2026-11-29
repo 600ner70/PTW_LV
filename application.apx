@@ -33,7 +33,7 @@ app PTW-PRO (
         date: DD-MON-YYYY HH24:MI
         dateTime: DD-MON-YYYY HH24:MI
         timestamp: DD-MON-YYYY HH24:MI TZR
-        timestampTimeZone: DS
+        timestampTimeZone: DD-MON-YYYY HH24:MI TZR
     }
     javaScript {
         fileUrls: [

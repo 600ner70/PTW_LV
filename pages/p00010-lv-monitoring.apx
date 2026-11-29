@@ -556,7 +556,6 @@ page 10 (
         appearance {
             template: @/optional-floating
             templateOptions: #DEFAULT#
-            formatMask: HH:MM
             width: 30
             valuePlaceholder: HH:MM
         }
@@ -611,7 +610,6 @@ page 10 (
         appearance {
             template: @/optional-floating
             templateOptions: #DEFAULT#
-            formatMask: HH:MI
             width: 30
             valuePlaceholder: HH:MM
         }
@@ -666,7 +664,6 @@ page 10 (
         appearance {
             template: @/optional-floating
             templateOptions: #DEFAULT#
-            formatMask: HH:MM
             width: 30
             valuePlaceholder: HH:MM
         }
@@ -698,10 +695,13 @@ page 10 (
     )
 
     pageItem P10_MONITOR_DATE (
-        type: textField
+        type: displayOnly
         label {
             label: Date & Time
             alignment: left
+        }
+        settings {
+            sendOnPageSubmit: false
         }
         layout {
             sequence: 20
@@ -714,16 +714,9 @@ page 10 (
         appearance {
             template: @/optional-floating
             templateOptions: #DEFAULT#
-            formatMask: DD-MON-YYYY HH24:MI
-            width: 30
-            valuePlaceholder: DD-MON-YYYY HH24:MI
         }
-        validation {
-            valueRequired: true
-        }
-        default {
-            type: sqlQuerySingleValue
-            sqlQuerySingleValue: SELECT TO_CHAR(SYSDATE,'DD-MON-YYYY HH24:MI') FROM DUAL
+        help {
+            inlineHelpText: Recorded automatically when you submit.
         }
     )
 
@@ -1706,25 +1699,6 @@ page 10 (
         }
     )
 
-    validation monitor-date-required (
-        name: Monitor Date Required
-        execution {
-            sequence: 20
-        }
-        validation {
-            type: itemIsNotNull
-            item: P10_MONITOR_DATE
-        }
-        error {
-            errorMessage: Date is required.
-            associatedItem: @P10_MONITOR_DATE
-        }
-        serverSideCondition {
-            type: expression
-            plsqlExpression: :REQUEST = 'SAVE_MONITORING'
-        }
-    )
-
     validation monitor-name-required (
         name: Monitor Name Required
         execution {
@@ -2124,7 +2098,10 @@ page 10 (
                             chk_warning_signs      = :P10_CHK_WARNING_SIGNS,
                             chk_warning_time       = :P10_CHK_WARNING_TIME,
                             monitor_name            = :P10_MONITOR_NAME,
-                            monitor_date            = TO_DATE(:P10_MONITOR_DATE, 'DD-MON-YYYY HH24:MI'),
+                            monitor_date            = CASE WHEN monitoring_status = 'COMPLETED'
+                                                      THEN monitor_date      -- keep the original sign-off time
+                                                      ELSE SYSDATE
+                                                      END,
                             monitor_latitude        = :APP_LATITUDE,
                             monitor_longitude       = :APP_LONGITUDE,
                             monitor_signature       = CASE WHEN v_sig IS NOT NULL THEN v_sig
@@ -2136,7 +2113,8 @@ page 10 (
                                                        END,
                             modified_date           = CURRENT_TIMESTAMP,
                             modified_by             = NVL(V('APP_USER'), USER)
-                        WHERE monitoring_id = :P10_MONITORING_ID;
+                        WHERE monitoring_id = :P10_MONITORING_ID
+                        AND   monitoring_status = 'IN_PROGRESS';
                 
                     ELSE
                         -- INSERT
@@ -2155,7 +2133,7 @@ page 10 (
                             :P10_CHK_ACCESS_EGRESS,      :P10_CHK_ACCESS_TIME,
                             :P10_CHK_WARNING_SIGNS,      :P10_CHK_WARNING_TIME,
                             :P10_MONITOR_NAME,
-                            TO_DATE(:P10_MONITOR_DATE, 'DD-MON-YYYY HH24:MI'),
+                            SYSDATE,
                             :APP_LATITUDE,               :APP_LONGITUDE,
                             v_sig,
                             CASE WHEN :REQUEST = 'SAVE_DRAFT' THEN
