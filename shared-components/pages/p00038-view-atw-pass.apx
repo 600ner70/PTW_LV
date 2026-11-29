@@ -1,0 +1,144 @@
+page 38 (
+    name: View ATW Pass
+    alias: VIEW-ATW-PASS
+    title: View ATW Pass
+    appearance {
+        pageTemplate: @/minimal-no-navigation
+        templateOptions: #DEFAULT#
+    }
+    navigation {
+        cursorFocus: doNotFocusCursor
+    }
+    css {
+        fileUrls: #APP_FILES#ptw-atw#MIN#.css
+    }
+    security {
+        authorizationScheme: @can-verify-atw
+        deepLinking: false
+        pageAccessProtection: argumentsMustHaveChecksum
+        formAutoComplete: false
+        browserCache: false
+    }
+
+    region buttons (
+        name: Buttons
+        type: staticContent
+        layout {
+            sequence: 60
+            slot: body
+        }
+        appearance {
+            template: @/buttons-container
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    region pass (
+        name: Pass
+        type: dynamicContent
+        source {
+            plsqlFunctionBody:
+                ```plsql
+                DECLARE
+                    l_found NUMBER;
+                BEGIN
+                    SELECT COUNT(*)
+                    INTO   l_found
+                    FROM   ptw_pro.ptw_lv_atw_v            -- VPD: active company only
+                    WHERE  atw_id = :P38_ATW_ID;
+                
+                    IF l_found = 0 THEN
+                        RETURN '<p>This pass could not be found.</p>';
+                    END IF;
+                
+                    RETURN ptw_pro.ptw_atw_pkg.render_pass(:P38_ATW_ID);
+                END;
+                ```
+            pageItemsToSubmit: P38_ATW_ID
+        }
+        layout {
+            sequence: 70
+            slot: body
+        }
+        appearance {
+            template: @/standard
+            templateOptions: [
+                #DEFAULT#
+                t-Region--scrollBody
+            ]
+        }
+    )
+
+    region view-only-notice (
+        name: View only notice
+        type: staticContent
+        source {
+            htmlCode: View only. Opening this pass is not recorded as a pass check.
+        }
+        layout {
+            sequence: 50
+            slot: body
+        }
+        appearance {
+            template: @/alert
+            templateOptions: [
+                #DEFAULT#
+                t-Alert--horizontal
+                t-Alert--defaultIcons
+                t-Alert--info
+            ]
+        }
+    )
+
+    pageItem P38_ATW_ID (
+        type: hidden
+        layout {
+            sequence: 30
+            slot: body
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    pageItem P38_RETURN_PAGE (
+        type: hidden
+        layout {
+            sequence: 40
+            slot: body
+        }
+        security {
+            sessionStateProtection: checksumRequiredSessionLevel
+        }
+    )
+
+    button back (
+        buttonName: BACK
+        label: Back
+        layout {
+            sequence: 10
+            region: @buttons
+            slot: regionBody
+        }
+        appearance {
+            buttonTemplate: @/text-with-icon
+            templateOptions: [
+                #DEFAULT#
+                t-Button--iconLeft
+            ]
+            icon: fa-chevron-left
+        }
+        behavior {
+            action: redirectThisApp
+            target: {
+                page: &P38_RETURN_PAGE.
+            }
+        }
+        serverSideCondition {
+            type: itemIsNotNull
+            item: P38_RETURN_PAGE
+        }
+    )
+
+)
+

@@ -333,7 +333,7 @@ unistr('    // Delegated click \2014 edit mode only'),
 ,p_read_only_when2=>'PLSQL'
 ,p_page_component_map=>'16'
 ,p_created_on=>wwv_flow_imp.dz('20260420211354Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261129112207Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261129115009Z')
 ,p_created_by=>'PTW_PRO'
 ,p_last_updated_by=>'PTW_PRO'
 );
@@ -617,7 +617,6 @@ wwv_flow_imp_page.create_page_item(
 ,p_item_plug_id=>wwv_flow_imp.id(40756808181498318)
 ,p_prompt=>'Time of check'
 ,p_placeholder=>'HH:MM'
-,p_format_mask=>'HH:MM'
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>30
@@ -632,7 +631,7 @@ wwv_flow_imp_page.create_page_item(
   'subtype', 'TEXT',
   'trim_spaces', 'BOTH')).to_clob
 ,p_created_on=>wwv_flow_imp.dz('20260420215127Z')
-,p_updated_on=>wwv_flow_imp.dz('20260420215127Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129114451Z')
 ,p_created_by=>'PTW_PRO'
 ,p_updated_by=>'PTW_PRO'
 );
@@ -665,7 +664,6 @@ wwv_flow_imp_page.create_page_item(
 ,p_item_plug_id=>wwv_flow_imp.id(40756808181498318)
 ,p_prompt=>'Time of Check'
 ,p_placeholder=>'HH:MM'
-,p_format_mask=>'HH:MI'
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>30
@@ -680,7 +678,7 @@ wwv_flow_imp_page.create_page_item(
   'subtype', 'TEXT',
   'trim_spaces', 'BOTH')).to_clob
 ,p_created_on=>wwv_flow_imp.dz('20260420214846Z')
-,p_updated_on=>wwv_flow_imp.dz('20260420214846Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129114451Z')
 ,p_created_by=>'PTW_PRO'
 ,p_updated_by=>'PTW_PRO'
 );
@@ -713,7 +711,6 @@ wwv_flow_imp_page.create_page_item(
 ,p_item_plug_id=>wwv_flow_imp.id(40756808181498318)
 ,p_prompt=>'Time of check'
 ,p_placeholder=>'HH:MM'
-,p_format_mask=>'HH:MM'
 ,p_source_type=>'ALWAYS_NULL'
 ,p_display_as=>'NATIVE_TEXT_FIELD'
 ,p_cSize=>30
@@ -728,7 +725,7 @@ wwv_flow_imp_page.create_page_item(
   'subtype', 'TEXT',
   'trim_spaces', 'BOTH')).to_clob
 ,p_created_on=>wwv_flow_imp.dz('20260420215436Z')
-,p_updated_on=>wwv_flow_imp.dz('20260420215436Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129114451Z')
 ,p_created_by=>'PTW_PRO'
 ,p_updated_by=>'PTW_PRO'
 );
@@ -761,28 +758,23 @@ wwv_flow_imp_page.create_page_item(
 wwv_flow_imp_page.create_page_item(
  p_id=>wwv_flow_imp.id(40759052213498340)
 ,p_name=>'P10_MONITOR_DATE'
-,p_is_required=>true
 ,p_item_sequence=>20
 ,p_item_plug_id=>wwv_flow_imp.id(40758883896498338)
-,p_item_default=>'SELECT TO_CHAR(SYSDATE,''DD-MON-YYYY HH24:MI'') FROM DUAL'
-,p_item_default_type=>'SQL_QUERY'
 ,p_prompt=>'Date & Time'
-,p_placeholder=>'DD-MON-YYYY HH24:MI'
-,p_format_mask=>'DD-MON-YYYY HH24:MI'
 ,p_source_type=>'ALWAYS_NULL'
-,p_display_as=>'NATIVE_TEXT_FIELD'
-,p_cSize=>30
+,p_display_as=>'NATIVE_DISPLAY_ONLY'
 ,p_begin_on_new_line=>'N'
 ,p_colspan=>4
 ,p_field_template=>1609121967514267634
 ,p_item_template_options=>'#DEFAULT#'
+,p_inline_help_text=>'Recorded automatically when you submit.'
 ,p_attributes=>wwv_flow_t_plugin_attributes(wwv_flow_t_varchar2(
-  'disabled', 'N',
-  'submit_when_enter_pressed', 'N',
-  'subtype', 'TEXT',
-  'trim_spaces', 'BOTH')).to_clob
+  'based_on', 'VALUE',
+  'format', 'PLAIN',
+  'send_on_page_submit', 'N',
+  'show_line_breaks', 'Y')).to_clob
 ,p_created_on=>wwv_flow_imp.dz('20260421183713Z')
-,p_updated_on=>wwv_flow_imp.dz('20261129112207Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129114451Z')
 ,p_created_by=>'PTW_PRO'
 ,p_updated_by=>'PTW_PRO'
 );
@@ -1231,24 +1223,6 @@ wwv_flow_imp_page.create_page_validation(
 ,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
 ,p_created_on=>wwv_flow_imp.dz('20260720212959Z')
 ,p_updated_on=>wwv_flow_imp.dz('20260830174431Z')
-,p_created_by=>'PTW_PRO'
-,p_updated_by=>'PTW_PRO'
-);
-wwv_flow_imp_page.create_page_validation(
- p_id=>wwv_flow_imp.id(41967434843328805)
-,p_validation_name=>'Monitor Date Required'
-,p_static_id=>'monitor-date-required'
-,p_validation_sequence=>20
-,p_validation=>'P10_MONITOR_DATE'
-,p_validation_type=>'ITEM_NOT_NULL'
-,p_error_message=>'Date is required.'
-,p_validation_condition=>':REQUEST = ''SAVE_MONITORING'''
-,p_validation_condition2=>'PLSQL'
-,p_validation_condition_type=>'EXPRESSION'
-,p_associated_item=>wwv_flow_imp.id(40759052213498340)
-,p_error_display_location=>'INLINE_WITH_FIELD_AND_NOTIFICATION'
-,p_created_on=>wwv_flow_imp.dz('20260421193743Z')
-,p_updated_on=>wwv_flow_imp.dz('20260514191018Z')
 ,p_created_by=>'PTW_PRO'
 ,p_updated_by=>'PTW_PRO'
 );
@@ -2128,7 +2102,10 @@ unistr('    -- :APP_LATITUDE / :APP_LONGITUDE \2014 populated by'),
 '            chk_warning_signs      = :P10_CHK_WARNING_SIGNS,',
 '            chk_warning_time       = :P10_CHK_WARNING_TIME,',
 '            monitor_name            = :P10_MONITOR_NAME,',
-'            monitor_date            = TO_DATE(:P10_MONITOR_DATE, ''DD-MON-YYYY HH24:MI''),',
+'            monitor_date            = CASE WHEN monitoring_status = ''COMPLETED''',
+'                                      THEN monitor_date      -- keep the original sign-off time',
+'                                      ELSE SYSDATE',
+'                                      END,',
 '            monitor_latitude        = :APP_LATITUDE,',
 '            monitor_longitude       = :APP_LONGITUDE,',
 '            monitor_signature       = CASE WHEN v_sig IS NOT NULL THEN v_sig',
@@ -2140,7 +2117,8 @@ unistr('    -- :APP_LATITUDE / :APP_LONGITUDE \2014 populated by'),
 '                                       END,',
 '            modified_date           = CURRENT_TIMESTAMP,',
 '            modified_by             = NVL(V(''APP_USER''), USER)',
-'        WHERE monitoring_id = :P10_MONITORING_ID;',
+'        WHERE monitoring_id = :P10_MONITORING_ID',
+'        AND   monitoring_status = ''IN_PROGRESS'';',
 '',
 '    ELSE',
 '        -- INSERT',
@@ -2159,7 +2137,7 @@ unistr('    -- :APP_LATITUDE / :APP_LONGITUDE \2014 populated by'),
 '            :P10_CHK_ACCESS_EGRESS,      :P10_CHK_ACCESS_TIME,',
 '            :P10_CHK_WARNING_SIGNS,      :P10_CHK_WARNING_TIME,',
 '            :P10_MONITOR_NAME,',
-'            TO_DATE(:P10_MONITOR_DATE, ''DD-MON-YYYY HH24:MI''),',
+'            SYSDATE,',
 '            :APP_LATITUDE,               :APP_LONGITUDE,',
 '            v_sig,',
 '            CASE WHEN :REQUEST = ''SAVE_DRAFT'' THEN',
@@ -2228,7 +2206,7 @@ unistr('    -- :APP_LATITUDE / :APP_LONGITUDE \2014 populated by'),
 ,p_process_when2=>'PLSQL'
 ,p_internal_uid=>40759936491498349
 ,p_created_on=>wwv_flow_imp.dz('20260421185702Z')
-,p_updated_on=>wwv_flow_imp.dz('20261129112207Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129115009Z')
 ,p_created_by=>'PTW_PRO'
 ,p_updated_by=>'PTW_PRO'
 );

@@ -24,7 +24,7 @@ wwv_flow_imp_page.create_page(
 ,p_protection_level=>'C'
 ,p_page_component_map=>'18'
 ,p_created_on=>wwv_flow_imp.dz('20260421200907Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20260913142112Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261129113910Z')
 ,p_created_by=>'PTW_PRO'
 ,p_last_updated_by=>'PTW_PRO'
 );
@@ -123,7 +123,7 @@ wwv_flow_imp_page.create_page_plug(
 ,p_prn_border_color=>'#666666'
 ,p_ai_enabled=>false
 ,p_created_on=>wwv_flow_imp.dz('20260421203130Z')
-,p_updated_on=>wwv_flow_imp.dz('20260913142112Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129113910Z')
 ,p_created_by=>'PTW_PRO'
 ,p_updated_by=>'PTW_PRO'
 );
@@ -140,7 +140,7 @@ wwv_flow_imp_page.create_worksheet(
 ,p_enable_mail_download=>'Y'
 ,p_internal_uid=>41968258127328813
 ,p_created_on=>wwv_flow_imp.dz('20260421203130Z')
-,p_updated_on=>wwv_flow_imp.dz('20260515153014Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129113910Z')
 ,p_created_by=>'PTW_PRO'
 ,p_updated_by=>'PTW_PRO'
 );
@@ -199,12 +199,12 @@ wwv_flow_imp_page.create_worksheet_column(
 ,p_column_label=>'Monitor Date'
 ,p_column_type=>'DATE'
 ,p_heading_alignment=>'LEFT'
-,p_format_mask=>'DD-MON-YYYY'
+,p_format_mask=>'DD-MON-YYYY HH24:MI'
 ,p_tz_dependent=>'N'
 ,p_use_as_row_header=>'N'
 ,p_available_clientside=>'N'
 ,p_created_on=>wwv_flow_imp.dz('20260421203130Z')
-,p_updated_on=>wwv_flow_imp.dz('20260515133952Z')
+,p_updated_on=>wwv_flow_imp.dz('20261129113910Z')
 ,p_created_by=>'PTW_PRO'
 ,p_updated_by=>'PTW_PRO'
 );
