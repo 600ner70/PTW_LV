@@ -27,7 +27,7 @@ wwv_imp_workspace.create_flow(
 ,p_allow_feedback_yn=>'Y'
 ,p_date_format=>'DD-MON-YYYY HH24:MI'
 ,p_date_time_format=>'DD-MON-YYYY HH24:MI'
-,p_timestamp_format=>'DD-MON-YYYY HH24:MI TZR'
+,p_timestamp_format=>'DD-MON-YYYY HH24:MI'
 ,p_timestamp_tz_format=>'DD-MON-YYYY HH24:MI TZR'
 ,p_flow_image_prefix=>nvl(wwv_flow_application_install.get_image_prefix,'')
 ,p_authentication_id=>wwv_flow_imp.id(26414203820144584)
@@ -49,12 +49,12 @@ wwv_imp_workspace.create_flow(
 ,p_substitution_string_02=>'APP_ENV'
 ,p_substitution_value_02=>'DEV'
 ,p_created_on=>wwv_flow_imp.dz('20260207174826Z')
-,p_last_updated_on=>wwv_flow_imp.dz('20261129115010Z')
+,p_last_updated_on=>wwv_flow_imp.dz('20261129115726Z')
 ,p_created_by=>'PERMITPRO'
 ,p_last_updated_by=>'PTW_PRO'
 ,p_file_prefix=>nvl(wwv_flow_application_install.get_static_app_file_prefix,'')
 ,p_files_version=>2461373121101
-,p_version_scn=>'51295882988539'
+,p_version_scn=>'51295883718417'
 ,p_print_server_type=>'NATIVE'
 ,p_file_storage=>'DB'
 ,p_is_pwa=>'Y'
