@@ -116,5 +116,3 @@ SELECT l.atw_id,
         AND    k.from_id   = l.atw_id
         AND    k.to_type   = 'PERMIT') AS permit_numbers
 FROM   located l;
-/
-

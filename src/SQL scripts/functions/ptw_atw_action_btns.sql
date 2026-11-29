@@ -5,7 +5,7 @@
 IS
     l_html VARCHAR2(4000);
 
-    -- js-popup: page 52 opens these in a pop-up dialog (see Stage 8.4)
+    -- js-popup: page 52 opens these in a pop-up dialog
     PROCEDURE add_btn (p_url IN VARCHAR2, p_title IN VARCHAR2, p_btn_class IN VARCHAR2) IS
         l_btn VARCHAR2(1000);
     BEGIN
@@ -20,11 +20,13 @@ IS
         END IF;
     END add_btn;
 BEGIN
-    -- Permit PDF buttons (grey). No return page: opened in a pop-up, so no Back button
-    FOR r IN (SELECT p.permit_id, p.permit_number
-              FROM   ptw_pro.ptw_lv_permits p
-              WHERE  p.atw_id = p_atw_id
-              ORDER  BY p.permit_number)
+    -- Permit PDF buttons (grey): Person in Charge + linked permits
+    FOR r IN (SELECT DISTINCT k.to_id AS permit_id, k.to_ref AS permit_number
+              FROM   ptw_pro.ptw_doc_links_v k
+              WHERE  k.from_type = 'ATW'
+              AND    k.from_id   = p_atw_id
+              AND    k.to_type   = 'PERMIT'
+              ORDER  BY k.to_ref)
     LOOP
         add_btn(apex_page.get_url(p_page        => 300,
                                   p_clear_cache => '300',
@@ -34,12 +36,13 @@ BEGIN
                 't-Button--normal');
     END LOOP;
 
-    -- DRA PDF buttons (orange)
-    FOR r IN (SELECT d.dra_id, NVL(d.dra_number, 'DRA ' || d.dra_id) AS dra_label
-              FROM   ptw_pro.ptw_lv_dra_assessments d
-              JOIN   ptw_pro.ptw_lv_permits         p ON p.permit_id = d.permit_id
-              WHERE  p.atw_id = p_atw_id
-              ORDER  BY d.dra_id)
+    -- DRA PDF buttons (orange): DRAs linked to this ATW
+    FOR r IN (SELECT k.to_id AS dra_id, k.to_ref AS dra_label
+              FROM   ptw_pro.ptw_doc_links_v k
+              WHERE  k.from_type = 'ATW'
+              AND    k.from_id   = p_atw_id
+              AND    k.to_type   = 'DRA'
+              ORDER  BY k.to_id)
     LOOP
         add_btn(apex_page.get_url(p_page        => 301,
                                   p_clear_cache => '301',
